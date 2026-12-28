@@ -19,7 +19,7 @@ Original work only: never reuse another channel's story, characters or shots. Ne
 Voice: Kokoro `am_michael`, speed about 1.14. Never change the voice between episodes.
 
 ## Make an episode (run from the project root in Git Bash)
-`PY=~/.faceless-shorts/venv/Scripts/python.exe; export EP=NNN-short-name`
+`PY=~/.faceless-shorts/venv/Scripts/python.exe; export EP=NNN-short-name`   (on the owner's computer; in the cloud follow "Building in the cloud" for steps 2, 4 and 5)
 1. Write `episodes/$EP/script.json` (copy the shape of 001; `*word*` = yellow in the captions; `say` = how numbers are spoken; `gap` = pause after a line; a line is a cut, about one shot each).
 2. `$PY tools/voice.py episodes/$EP` prints what was heard. If a word is misheard in a way that suggests a bad pronunciation, reword it. Then `$PY tools/lint.py episodes/$EP`.
 3. Write `episodes/$EP/shots.js`. Study `episodes/001-population-413/shots.js` first, it is the reference for quality and for the API.
@@ -45,7 +45,16 @@ Compare like with like (same age, same platform). Fewer than 5 published episode
 They are private: on the owner's computer they are in `PRIVATE.md` (git-ignored), in the cloud they are in the scheduled task's own prompt. They are part of this playbook and binding. Never commit connection ids, account addresses, upload/download addresses or tokens: this repository is public.
 
 ## Building in the cloud (no graphics card, `.github/workflows/build.yml`)
-Commit and push the episode with `state/build.json` = `{"ep":"NNN-short-name","mode":"draft","n":1}`; every push that changes this file starts a build (raise `n` to repeat one).
-- `draft`: voice, lint, check, cues, mix and the review sheets. `final`: the same plus the full-quality film, drawn by 20 machines and joined, linted again.
-- The result replaces the branch `build-output`: `status.json` (`ep, mode, n, sha, ok, video_url`), `log.txt`, `data/*.json` (word timings for shots.js) and `review/*.jpg`. Read it with `git fetch origin build-output && git show origin/build-output:status.json`; it is yours only when `ep`, `mode` and `n` match what you pushed.
-- `final` puts the film in the release `ep-NNN-short-name` (`final.mp4`, `cover.jpg`); `review/final.jpg` is a sheet of the finished film: look at it before publishing.
+Work on `main`. Commit as `Hollow Pine <build@hollowpine.invalid>`. Every push that changes `state/build.json` (`{"ep":"NNN-short-name","mode":"draft","n":1,"cover":"2.2"}`) starts a build and cancels the one before it; raise `n` for each new build of an episode.
+- `draft`: voice, lint, and, once `shots.js` exists, check, cues, mix and the review sheets. Push `script.json` alone first: the build returns the word timings that `shots.js` needs.
+- `final`: the full-quality film, drawn by 20 machines and joined, then linted again. `cover` = second of the cover frame.
+- The result replaces the branch `build-output`: `status.json` (`ep, mode, n, sha, ok, video_url`), `log.txt`, `data/*.json`, `review/*.jpg`. `git fetch origin build-output && git show origin/build-output:status.json`. It is yours only when `ep`, `mode` and `n` match what you pushed. `ok: true` is not enough: read `log.txt` for CHECK OK, LINT OK and what the voice was heard saying.
+- Allow about 3 minutes for a voice-only draft, 10 for a full draft, 20 for a final. Wait with commands that check once a minute and end within 9 minutes each. If nothing arrives in time: `gh api repos/{owner}/{repo}/actions/runs`.
+- Between drafts, look at single frames on your own machine: copy `data/` from `build-output` into the episode, then `SOFTWARE_GL=1 QS='&res=0.6&aa=0&shadow=1024' EP=... node tools/capture.mjs frames review/f "1.2,8.4"` (seconds per frame). `CHROME=/path` if it isn't found.
+- `final` puts the film in the release `ep-NNN-short-name` (`final.mp4`, `cover.jpg`). Look at `review/final.jpg` and at several full frames cut from the downloaded film before calling the episode ready.
+
+## Publishing (status in `state/log.json` is the only memory between runs: commit and push it after every step)
+An episode goes `ready` → `published`; `partial` = one platform is still missing. `youtube_id` / `instagram_id` filled in = that platform is done, never post it again. At most one new episode per Turkey date per platform.
+Before every post, and again after any error or timeout, list what is really on the account; a failed-looking call may have worked.
+- **Instagram**, three steps, because the ready-made "Publish Video" action gives up while Instagram is still processing: create a container (`media_type REELS`, `share_to_feed true`, `video_url`, `caption`), read its `status_code` once a minute until FINISHED (2-10 minutes), check the account once more, publish the container.
+- **YouTube**: "Upload Video". `429 Too Many Requests` (seen 2026-12-28 for hours) is most likely a daily limit shared by Zapier's users that seems to reset at midnight Pacific time (11:00 in Turkey in winter, 10:00 in summer): don't hammer it, two tries per run, then leave it for the next run. After an upload check title, `privacyStatus public` and `publicStatsViewable true`.
