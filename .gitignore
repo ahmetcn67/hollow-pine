@@ -1,0 +1,11 @@
+PRIVATE.md
+.claude/
+node_modules/
+__pycache__/
+style-test/
+brand/onceki/
+episodes/*/data/
+episodes/*/renders/
+episodes/*/review/
+*.wav
+*.mp4

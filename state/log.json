@@ -1,0 +1,24 @@
+{
+ "publishing_enabled": true,
+ "accounts": {
+  "instagram": "welcometohollowpine",
+  "youtube": "@welcometohollowpine",
+  "youtube_channel_id": "UCQAf9PMXX5wO502axMhebWg"
+ },
+ "episodes": [
+  {
+   "id": "001-population-413",
+   "title": "I'm Number 414",
+   "rule": "The town must always have exactly 413 people",
+   "device": "flip-board population sign",
+   "twist": "the missing resident was the president's goat; then the newest person is a baby",
+   "duration": 53.4,
+   "status": "ready",
+   "published_at": null,
+   "youtube_id": null,
+   "instagram_id": null,
+   "metrics": [],
+   "experiment": "baseline"
+  }
+ ]
+}

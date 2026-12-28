@@ -1,0 +1,42 @@
+"""Checks an episode against the PLAYBOOK. python tools/lint.py episodes/<ep>   (run after voice.py and again after render)"""
+import json, re, sys, subprocess
+from pathlib import Path
+P = Path(sys.argv[1]); s = json.loads((P/'script.json').read_text(encoding='utf8')); bad = []; warn = []
+L = [l['text'].replace('*','') for l in s['lines']]; full = ' '.join(L).lower()
+if len(L[0].split()) > 9: bad.append('hook: first line is longer than 9 words')
+if re.search(r'subscribe|follow (me|us|for)|like and|thanks for watching|see you|goodbye|bye\b|part two|comment below', full): bad.append('goodbye / call-to-action in the narration')
+if re.match(r'(hi|hey|hello|welcome|today|so,? )', L[0].lower()): bad.append('hook: starts with a greeting or filler')
+if any('*' not in l['text'] for l in s['lines']): warn.append('a line has no *highlight*')
+f = P/'data/lines.json'
+if f.exists():
+    d = json.loads(f.read_text()); W = json.loads((P/'data/words.json').read_text()); D = d['duration']
+    if not 35 <= D <= 60: bad.append(f'duration {D:.1f}s, wanted 35-60')
+    if d['lines'][0]['end'] > 3: bad.append(f"hook line ends at {d['lines'][0]['end']:.1f}s, wanted under 3")
+    for a, b in zip(W, W[1:]):
+        if b['s'] - a['e'] > .7: warn.append(f"{b['s']-a['e']:.1f}s of silence before '{b['w']}'")
+    if D - W[-1]['e'] > 1.4: bad.append('ending drags: more than 1.4s after the last word')
+past = {}
+for q in P.parent.glob('*/script.json'):
+    if q.parent != P:
+        t = json.loads(q.read_text(encoding='utf8')); past[q.parent.name] = t.get('title','').lower()
+        if t['lines'][0]['text'] == s['lines'][0]['text']: bad.append('same hook as ' + q.parent.name)
+        if past[q.parent.name] == s.get('title','').lower(): bad.append('same title as ' + q.parent.name)
+m = P/'meta.json'
+if m.exists():
+    j = json.loads(m.read_text(encoding='utf8'))
+    if len(j['youtube_title']) > 90: bad.append('YouTube title over 90 characters')
+    if len(j['instagram_caption']) > 2000: bad.append('Instagram caption too long')
+    if not 3 <= len(j['tags']) <= 15: bad.append('tags: wanted 3-15')
+else: warn.append('meta.json not written yet')
+v = P/'renders/final.mp4'
+if v.exists():
+    o = subprocess.run(['ffprobe','-v','error','-show_entries','stream=codec_type,width,height,duration','-of','json',str(v)],capture_output=True,text=True).stdout; st = json.loads(o)['streams']
+    if [x for x in st if x['codec_type']=='video'][0]['height'] != 1920: bad.append('video is not 1080x1920')
+    a = [x for x in st if x['codec_type']=='audio']
+    if not a or abs(float(a[0]['duration'])-D) > .3: bad.append('audio missing or wrong length')
+    r = subprocess.run(['ffmpeg','-hide_banner','-i',str(v),'-vf','blackdetect=d=0.2:pix_th=0.05,freezedetect=n=0.0005:d=1','-af','silencedetect=n=-45dB:d=1','-f','null','-'],capture_output=True,text=True).stderr
+    for k in ('black_start','freeze_start','silence_start'):
+        if k in r: bad.append(k + ' found in the video')
+for w in warn: print('note:', w)
+for b in bad: print('FIX: ', b)
+print('LINT FAILED' if bad else 'LINT OK'); sys.exit(bool(bad))
