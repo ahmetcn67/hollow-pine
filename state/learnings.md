@@ -1,6 +1,15 @@
 # What we have learned (newest first)
 Each entry: date · episode · numbers · what probably worked or failed · everything that is changed next because of it. Mark guesses as guesses.
 
+## What works so far (at most 12 lines, see "Goal and growth loop")
+- The story holds people who stay: 001 was watched 71% on YouTube, 57% on Instagram. (guess, one episode)
+- A calm opening picture loses people: 001 lost 42% in the YouTube feed. (guess, one episode)
+- Posted 14:17 New York time, 001 got its views within hours; posted 03:03, 002 was hardly shown in the YouTube feed after 11.7 h, but did reach 1806 people on Instagram. The hour may matter on YouTube. (guess)
+- A question in the description alone brings no comments: 0 on both episodes. The question is now the last line of the film. (seen twice)
+- Nobody follows on Instagram yet: about 3,600 reached, 0 followers, 0 profile actions on 002. (seen twice)
+
+## Entries
+- 2026-12-29 · 001 and 002 · read by hand at 22:45 · YouTube: 001 1170 views, 58.2% stayed, 38 s watched, 51% USA, 36% of the watch time on TV, 0 shares, +5 subscribers; 002 4 views, one of them from the feed (not tested yet, no conclusion about the film) · Instagram: 002 2593 views, 1806 reached, 35 likes, 0 saves, 1 share, 0 comments, 0 follows.
 - 2026-12-29 · 001 · about 8.3 h after publishing, before making 002 · YouTube: 1163 views (+19 in 3 h), 22 likes, 0 comments, channel 4 subscribers; Analytics API still empty (no curve, traffic, countries, ages, search words) · Instagram: 2860 views, 1833 reached, 30.3 s watched (57%), 24.1% skipped within 3 s, 47 likes, 1 save, 0 shares, 0 comments, 0 followers (Metricool shows the same as at 03:50) · with the earlier reading: 58% stayed on YouTube, 71% watched, 97% Shorts feed, 1% search.
   Guesses why: the calm opening loses 42%; the people who stay like it; the population rule is funny but nobody knows it from their own life, so nobody sends it; a question about the story ("who would you send away") gets no answers.
   Changed in 002: **Stop** opens on the bite with everybody in shock, cuts at 0.6 s and 2.0 s · **Hold** 47.6 s instead of 53.4 s, 27 lines, the sign halves so there is always a next number; the solution (Gary the ant) is planted as a joke at 20 s · **Send** the friend who cuts the last slice in half again and again · **Comments** the question is about the viewer: "do you take it, or cut it in half?" · **Follow / loop** the last picture is the situation of the first line · **Search** (1%) a phrase people use, "last slice of pizza", in the title, first sentence and tags · **Cover** blue and red room, a bite about to happen, not a group with a sign.
