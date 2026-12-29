@@ -35,16 +35,22 @@ jobs:
           echo "7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5  $k/kokoro-v1.0.onnx
           bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d  $k/voices-v1.0.bin" | sha256sum -c
           wait; ffmpeg -version | head -1
+      - uses: actions/cache/restore@v4
+        with: { path: .voice, key: 'narration-${{ steps.r.outputs.ep }}-${{ github.run_id }}', restore-keys: 'narration-${{ steps.r.outputs.ep }}-' }
       - name: Voice, checks, sound
-        env: { EP: '${{ steps.r.outputs.ep }}', QS: '&res=0.6&aa=0&shadow=1024' }
+        env: { VOICE_CACHE: .voice, ELEVENLABS_API_KEY: '${{ secrets.ELEVENLABS_API_KEY }}', EP: '${{ steps.r.outputs.ep }}', QS: '&res=0.6&aa=0&shadow=1024' }
         run: |
           { d=episodes/$EP; echo "== voice"; python tools/voice.py $d
+            ffmpeg -v error -y -i $d/data/narration.wav -b:a 96k $d/data/narration.mp3
             echo "== lint"; python tools/lint.py $d || true
             if [ -f $d/shots.js ]; then
               echo "== check"; node tools/capture.mjs check | tee check.out; grep -q "CHECK OK" check.out
               node tools/capture.mjs cues; python tools/mix.py $d
             else echo "no shots.js yet: only the voice and the timings were made"; fi
           } 2>&1 | tee log1.txt
+      - uses: actions/cache/save@v4
+        if: always() && steps.r.outputs.ep != '' && hashFiles('.voice/*.json') != ''
+        with: { path: .voice, key: 'narration-${{ steps.r.outputs.ep }}-${{ github.run_id }}' }
       - name: Review sheets
         if: steps.r.outputs.mode == 'draft'
         env: { EP: '${{ steps.r.outputs.ep }}', QS: '&res=0.6&aa=0&shadow=1024' }

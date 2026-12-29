@@ -1,13 +1,12 @@
 """Narration + word timings. python tools/voice.py episodes/<ep>
 script.json: {"voice","speed","say":{"413":"four thirteen"},"lines":[{"text","speed"?,"gap"? (silence after, s)}]}
-Consecutive lines without sentence-ending punctuation are spoken in one breath, so the delivery stays natural."""
+Consecutive lines without sentence-ending punctuation are spoken in one breath, so the delivery stays natural.
+Voice: ElevenLabs (tools/eleven.py, state/voice.json) when ELEVENLABS_API_KEY is set. Without it, or if it fails, the whole episode is spoken by Kokoro."""
 import sys, json, re, difflib, os, subprocess
 from pathlib import Path
 import numpy as np, soundfile as sf
 P = Path(sys.argv[1]); s = json.loads((P/'script.json').read_text(encoding='utf8')); SR = 24000
-from kokoro_onnx import Kokoro
 from faster_whisper import WhisperModel
-K = Path.home()/'.faceless-shorts/kokoro'; kok = Kokoro(str(K/'kokoro-v1.0.onnx'), str(K/'voices-v1.0.bin'))
 try: wh = WhisperModel('base', device='cpu', compute_type='int8', local_files_only=True)
 except Exception: wh = WhisperModel('base', device='cpu', compute_type='int8')
 say = s.get('say', {}); norm = lambda w: re.sub(r"[^a-z0-9']", '', w.lower())
@@ -18,11 +17,22 @@ for i, l in enumerate(s['lines']):
     cur.append(i)
     if re.search(r'[.!?]["*]*$', l['text']) : groups.append(cur); cur = []
 if cur: groups.append(cur)
+text = lambda g: ' '.join(spoken(t) for i in g for t in s['lines'][i]['text'].split())
+el = kok = None
+if os.environ.get('ELEVENLABS_API_KEY', '').strip():
+    sys.path.insert(0, str(Path(__file__).parent)); import eleven
+    try: el = eleven.speak([(text(g), s['lines'][g[0]].get('speed', 1)) for g in groups])
+    except eleven.Failed as x: print('VOICE FALLBACK: ElevenLabs failed, Kokoro is used:', x)
+else: print('VOICE FALLBACK: no ELEVENLABS_API_KEY, Kokoro is used')
+if not el:
+    from kokoro_onnx import Kokoro
+    K = Path.home()/'.faceless-shorts/kokoro'; kok = Kokoro(str(K/'kokoro-v1.0.onnx'), str(K/'voices-v1.0.bin'))
 audio = [np.zeros(int(.08*SR))]; pos = len(audio[0]); words = []; lines = {}
-for g in groups:
+for gi, g in enumerate(groups):
     toks = [(i, t, spoken(t)) for i in g for t in s['lines'][i]['text'].split()]
-    a, _ = kok.create(' '.join(t[2] for t in toks), voice=s.get('voice', 'am_michael'), speed=s['lines'][g[0]].get('speed', 1) * s.get('speed', 1.1), lang='en-us')
-    a = np.asarray(a, float).squeeze(); nz = np.where(np.abs(a) > .012)[0]; a = a[max(0, nz[0]-480):nz[-1]+1400]; D = len(a)/SR
+    if el: a, cb, ce = el[gi]
+    else: a, _ = kok.create(text(g), voice=s.get('voice', 'am_michael'), speed=s['lines'][g[0]].get('speed', 1) * s.get('speed', 1.1), lang='en-us')
+    a = np.asarray(a, float).squeeze(); nz = np.where(np.abs(a) > .012)[0]; cut = max(0, nz[0]-480); a = a[cut:nz[-1]+1400]; D = len(a)/SR
     seg, _ = wh.transcribe(np.interp(np.arange(0, len(a), 1.5), np.arange(len(a)), a).astype(np.float32), word_timestamps=True, language='en')
     W = [(norm(w.word), w.start, w.end) for x in seg for w in x.words]
     sub = [(k, norm(x)) for k, t in enumerate(toks) for x in t[2].replace('-', ' ').split()]
@@ -32,9 +42,11 @@ for g in groups:
         for j in range(m.size):
             t0 = W[m.b+j][1]
             if t0 > ay[-1] + .02 and cum[m.a+j] > ax[-1]: ax.append(cum[m.a+j]); ay.append(min(t0, D-.05))
-    ax.append(cum[-1]); ay.append(D); st = np.interp(cum, ax, ay)
-    for k, (i, t, _) in enumerate(toks):
-        ids = [q for q, x in enumerate(sub) if x[0] == k]; b, e = pos/SR + st[ids[0]], pos/SR + st[ids[-1]+1]
+    ax.append(cum[-1]); ay.append(D); st = np.interp(cum, ax, ay); c0 = 0
+    for k, (i, t, sp) in enumerate(toks):
+        if el:   # exact times from ElevenLabs
+            b, e = (pos/SR + min(D, max(0, x - cut/SR)) for x in (cb[c0], ce[c0+len(sp)-1])); c0 += len(sp) + 1
+        else: ids = [q for q, x in enumerate(sub) if x[0] == k]; b, e = pos/SR + st[ids[0]], pos/SR + st[ids[-1]+1]
         words.append(dict(w=t.replace('*', ''), line=i, s=round(b, 3), e=round(e, 3))); L = lines.setdefault(i, [b, e]); L[1] = e
     gap = int(s['lines'][g[-1]].get('gap', .12)*SR); audio += [a, np.zeros(gap)]; pos += len(a)+gap
     print(f"{lines[g[0]][0]:6.2f}  heard: {' '.join(w[0] for w in W)}")

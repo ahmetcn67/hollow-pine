@@ -2,7 +2,7 @@
 # Used by .github/workflows/build.yml: replaces the branch build-output with this build's result.
 # bash tools/build_output.sh <ok: true|false> [video_url]        needs EP MODE N GITHUB_TOKEN GITHUB_REPOSITORY GITHUB_SHA
 set -eu; o=$(mktemp -d); d="episodes/$EP"
-mkdir -p "$o/data" "$o/review"; cp "$d"/data/*.json "$o/data/" 2>/dev/null || true; cp "$d"/review/*.jpg "$o/review/" 2>/dev/null || true
+mkdir -p "$o/data" "$o/review"; cp "$d"/data/*.json "$d"/data/narration.mp3 "$o/data/" 2>/dev/null || true; cp "$d"/review/*.jpg "$o/review/" 2>/dev/null || true
 cat log*.txt > "$o/log.txt" 2>/dev/null || true
 jq -n --arg ep "$EP" --arg mode "$MODE" --argjson n "$N" --arg sha "$GITHUB_SHA" --argjson ok "$1" --arg v "${2:-}" '{ep:$ep,mode:$mode,n:$n,sha:$sha,ok:$ok,video_url:(if $v=="" then null else $v end)}' > "$o/status.json"
 cat "$o/status.json"; cd "$o"; git init -q -b build-output; git add -A

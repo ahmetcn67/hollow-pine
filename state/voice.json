@@ -1,0 +1,8 @@
+{
+ "voice_id": "7QN34D2r3hCNwbOYIeK0",
+ "voice_name": "Warren",
+ "model": "eleven_v4",
+ "seed": 413,
+ "speed": 1.1,
+ "voice_settings": { "stability": 0.45, "similarity_boost": 0.8 }
+}
