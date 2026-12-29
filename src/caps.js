@@ -6,7 +6,7 @@ export function buildCaps(script) { caps = [];
   script.lines.forEach((ln, i) => { const show = ln.text.split(/\s+/), ws = lineWords(i); let cur = [];
     const push = () => { if (!cur.length) return; let hi = cur.findIndex((c) => c.hi); if (hi < 0) { hi = cur.reduce((b, c, k) => c.w.length >= cur[b].w.length ? k : b, 0); if (cur[hi].w.length < 6) hi = -1; }
       caps.push({ s: cur[0].s - .03, words: cur.map((c, k) => ({ w: c.w, hi: k === hi })), text: cur.map((c, k) => (k === hi ? '*' : '') + c.w).join(' ') }); cur = []; };
-    show.forEach((raw, k) => { const w = raw.replace(/[*,;:"“”]|\.+$/g, '').toUpperCase(), len = cur.reduce((a, c) => a + c.w.length + 1, 0);
+    show.forEach((raw, k) => { const w = raw.replace(/[*;:"“”]|,(?!\d)|\.+$/g, '').toUpperCase(), len = cur.reduce((a, c) => a + c.w.length + 1, 0);
       if (cur.length && (cur.length >= 3 || len + w.length > 16)) push();
       cur.push({ w, hi: raw.includes('*'), s: ws[k].s }); if (/[,.!?;:][*"]?$/.test(raw)) push(); }); push(); });
   caps.forEach((c, i) => c.e = caps[i+1]?.s ?? T.dur); }
