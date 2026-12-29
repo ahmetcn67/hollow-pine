@@ -7,7 +7,7 @@ import numpy as np
 SR = 24000; KEEP = Path(os.environ.get('VOICE_CACHE', Path.home()/'.hollowpine-voice')); API = os.environ.get('ELEVENLABS_API', 'https://api.elevenlabs.io')
 class Failed(Exception): pass
 
-def settings(): return json.loads((Path(__file__).parent.parent/'state/voice.json').read_text(encoding='utf8'))
+def settings(): return json.loads((Path(__file__).parent.parent/'state/voice.json').read_text(encoding='utf8'))['elevenlabs']
 
 def tempo(x, f):
     if abs(f - 1) < .01: return x

@@ -1,6 +1,7 @@
 PRIVATE.md
 .claude/
 .voice/
+ses-secimi/
 node_modules/
 __pycache__/
 style-test/

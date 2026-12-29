@@ -20,9 +20,7 @@ Original work only: never reuse another channel's story, characters or shots. Ne
 
 ## Cast (fixed looks, `src/stage.js` CAST)
 `hero` new kid, orange hair, teal hoodie, red backpack (narrator, 12) · `president` **whenever a leader/president/mayor appears it is ALWAYS this one** (`reference/president.jpg`: brown swoosh hair, navy suit, red tie, blue PRESIDENT sash), cheerful, takes silly rules very seriously · his goat (`S.goat`), a resident since 1987, votes · `miller` old lady, bun, glasses · `dentist` · `neighbor` tall, beard, beanie · `chef` · `teacher` · `banker` · `blonde`, `bob`, `curly`, `capkid` · `baby`.
-Voice (owner's decision, 2026-12-29): ElevenLabs, always the voice in `state/voice.json`; never change that file. `voice` and `speed` at the top of `script.json` only matter for the spare voice (Kokoro `am_michael`, 1.14): keep them as in 001. A line's own `speed` (0.9-1.05) works for both.
-A sentence is paid for per character, once; unchanged sentences are free in later builds, so change only the lines that need it. Money: about 750 characters an episode, so finish the wording before the first build and rebuild for wording at most three times.
-`log.txt` says "voice: ElevenLabs …" or "VOICE FALLBACK: …". A fallback (no key, no credit left, an outage) never stops the day: the episode goes out with Kokoro, but the report to the owner names the reason first. One episode never mixes the two voices.
+Voice (owner's decision, 2026-12-29): the free Kokoro voice in `state/voice.json`, the same for every episode; only the owner changes it. `voice` and `speed` at the top of `script.json` are no longer read; a line's own `speed` (0.9-1.05) is. ElevenLabs is built in but switched off (`engine`), because it costs money: never switch it on.
 
 ## Make an episode (run from the project root in Git Bash)
 `PY=~/.faceless-shorts/venv/Scripts/python.exe; export EP=NNN-short-name`   (on the owner's computer; in the cloud follow "Building in the cloud" for steps 2, 4 and 5)
