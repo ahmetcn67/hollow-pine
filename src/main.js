@@ -19,6 +19,8 @@ const OP = (window.OP = { ready: false });
     let i = shots.length - 1; while (i > 0 && shots[i].at > t) i--;
     S.over.length = 0; shots[i].draw(t - shots[i].at, end(i) - shots[i].at, t); ctx.drawImage(GL, 0, 0, W, H);
     for (const f of S.over) { ctx.save(); f(ctx); ctx.restore(); } drawCap(t); };
-  Object.assign(OP, { draw, duration: () => T.dur, frame: (t, q = .92) => { draw(t); return cv.toDataURL('image/jpeg', q); },
+  /** the cover: episodes/<ep>/cover.js, see src/cover.js */
+  const cover = async (q = .93) => { const { paintCover } = await import('./cover.js'), make = (await import(`../${base}cover.js`)).default; ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha = 1; S.now = 1; S.over.length = 0; const c = make(S); ctx.drawImage(GL, 0, 0, W, H); for (const f of S.over) { ctx.save(); f(ctx); ctx.restore(); } paintCover(ctx, c); return cv.toDataURL('image/jpeg', q); };
+  Object.assign(OP, { draw, cover, duration: () => T.dur, frame: (t, q = .92) => { draw(t); return cv.toDataURL('image/jpeg', q); },
     shots: () => shots.map((s, i) => ({ id: s.id, at: s.at, end: end(i), note: s.note || '' })), captions: () => caps, cues: () => cues.sort((a, b) => a.t - b.t), ready: true });
 } catch (e) { OP.bootError = String(e && e.stack || e); } })();

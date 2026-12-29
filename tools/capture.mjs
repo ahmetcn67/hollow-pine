@@ -2,6 +2,7 @@
 //   node tools/capture.mjs check                         boot, list shots + captions, report errors
 //   node tools/capture.mjs cues                          write data/cues.json (the sound cues, for tools/mix.py)
 //   node tools/capture.mjs sheet review/all.jpg [step=0.5] [cols=9]   contact sheet, a frame every `step` s, time-stamped
+//   node tools/capture.mjs cover [renders/cover.jpg]     the cover / thumbnail drawn by cover.js (default review/cover.jpg)
 //   node tools/capture.mjs frames review/full "1.2,8.4"  full-size JPEGs of those times
 //   node tools/capture.mjs video renders/out.mp4 [start end] [--draft]   the film (30 fps) with data/mix.wav if it exists
 //   node tools/capture.mjs preview                       serve the project and print a URL to watch it in a browser
@@ -92,6 +93,8 @@ else {
       fs.mkdirSync(path.join(EPD, 'data'), { recursive: true });
       fs.writeFileSync(path.join(EPD, 'data/cues.json'), JSON.stringify({ duration: dur, cues }, null, 1));
       console.log(`data/cues.json: ${cues.length} cues, ${dur.toFixed(2)} s`);
+    } else if (mode === 'cover') {   // the cover from cover.js, 1080×1920
+      const out = path.resolve(EPD, rest[0] || 'review/cover.jpg'); fs.mkdirSync(path.dirname(out), { recursive: true }); fs.writeFileSync(out, jpg(await P.ev('OP.cover()'))); if (P.logs.length) throw new Error(P.logs.join('\n')); console.log(`${out} ${(fs.statSync(out).size/1e6).toFixed(2)} MB`);
     } else if (mode === 'frames') {
       const dir = path.resolve(EPD, rest[0] || 'review/frames'); fs.mkdirSync(dir, { recursive: true });
       for (const t of (rest[1] || '0').split(',').map(Number)) { fs.writeFileSync(path.join(dir, `t${t.toFixed(2)}.jpg`), jpg(await P.ev(FRAME(t, 0.92)))); }

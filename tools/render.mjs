@@ -16,6 +16,8 @@ fs.writeFileSync(path.join(R, 'parts.txt'), cut.slice(0, N).map((_, i) => `file 
 const ff = (...a) => { const r = spawnSync('ffmpeg', ['-v','error','-y',...a], { cwd: R, encoding: 'utf8' }); if (r.status) { console.error(r.stderr); process.exit(1); } };
 ff('-f','concat','-safe','0','-i','parts.txt','-i','../data/mix.wav','-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','192k','-t',String(frames/30),'-movflags','+faststart','final.mp4');
 for (let i = 0; i < N; i++) fs.unlinkSync(path.join(R, `part${i}.mp4`)); fs.unlinkSync(path.join(R, 'parts.txt'));
-ff('-ss', process.env.COVER || '2.2', '-i','final.mp4','-frames:v','1','-q:v','2','cover.jpg');
+// the cover is its own picture (episodes/<ep>/cover.js); only without that file, or if drawing it fails, a frame of the film
+const posed = fs.existsSync(path.join(D, 'cover.js')) && spawnSync(process.execPath, [path.join(ROOT, 'tools/capture.mjs'), 'cover', 'renders/cover.jpg'], { env: { ...process.env, QS: '' }, stdio: 'inherit' }).status === 0;
+if (!posed) { console.log('COVER: cover.js missing or failed, took a frame of the film'); ff('-ss', process.env.COVER || '2.2', '-i','final.mp4','-frames:v','1','-q:v','2','cover.jpg'); }
 const got = count('final.mp4');
 console.log(`final.mp4 ${got} frames (expected ${frames}) · ${(fs.statSync(path.join(R,'final.mp4')).size/1e6).toFixed(1)} MB · ${((Date.now()-t0)/1000).toFixed(0)} s`); if (got !== frames) process.exit(1);

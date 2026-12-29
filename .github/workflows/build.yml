@@ -48,7 +48,9 @@ jobs:
       - name: Review sheets
         if: steps.r.outputs.mode == 'draft'
         env: { EP: '${{ steps.r.outputs.ep }}', QS: '&res=0.6&aa=0&shadow=1024' }
-        run: if [ -f episodes/$EP/shots.js ]; then node tools/capture.mjs shots 2>&1 | tee log2.txt; fi
+        run: |
+          { if [ -f episodes/$EP/shots.js ]; then node tools/capture.mjs shots; fi
+            if [ -f episodes/$EP/cover.js ]; then QS= node tools/capture.mjs cover review/cover.jpg; fi; } 2>&1 | tee log2.txt
       - name: Save the result
         if: always() && steps.r.outputs.ep != ''
         uses: actions/upload-artifact@v4
@@ -97,6 +99,7 @@ jobs:
           (sudo apt-get update -qq && sudo apt-get install -yqq ffmpeg) > /dev/null
           { d=episodes/$EP; node tools/render.mjs join 20
             mkdir -p $d/review; ffmpeg -v error -y -i $d/renders/final.mp4 -vf "fps=1,scale=216:-1,tile=10x6:padding=4" -frames:v 1 -q:v 3 $d/review/final.jpg
+            cp $d/renders/cover.jpg $d/review/cover.jpg
             python3 tools/lint.py $d; } 2>&1 | tee log3.txt
           gh release view "ep-$EP" > /dev/null 2>&1 || gh release create "ep-$EP" --title "$EP" --notes "Finished film of $EP"
           gh release upload "ep-$EP" episodes/$EP/renders/final.mp4 episodes/$EP/renders/cover.jpg --clobber
