@@ -17,7 +17,52 @@
    "published_at": "2026-12-28T22:17:00+03:00",
    "youtube_id": "iXiKCMOT1V0",
    "instagram_id": "18125939489278598",
-   "metrics": [],
+   "metrics": [
+    {
+     "date": "2026-12-29T03:39:00+03:00",
+     "platform": "youtube",
+     "source": "YouTube Studio + API",
+     "hours_since_publish": 5.4,
+     "views": 1144,
+     "engaged_views": 559,
+     "stayed_pct": 58.0,
+     "swiped_away_pct": 42.0,
+     "avg_watch_s": 38,
+     "avg_watched_pct": 71,
+     "watch_time_h": 6.8,
+     "likes": 23,
+     "comments": 0,
+     "shares": null,
+     "subscribers_gained": 5,
+     "traffic": {
+      "shorts_feed_pct": 97,
+      "youtube_search_pct": 1
+     },
+     "views_last_60_min": 5,
+     "note": "views came in three waves, almost flat since about 01:50; retention curve, age and gender: not enough data yet"
+    },
+    {
+     "date": "2026-12-29T03:50:00+03:00",
+     "platform": "instagram",
+     "source": "Metricool",
+     "hours_since_publish": 5.6,
+     "views": 2860,
+     "reach": 1833,
+     "likes": 47,
+     "comments": 0,
+     "saves": 1,
+     "shares": 0,
+     "reposts": null,
+     "interactions": 48,
+     "engagement_pct": 2.62,
+     "avg_watch_s": 30.3,
+     "avg_watched_pct": 57,
+     "total_watch_s": 55155,
+     "view_rate_3s_pct": 75.9,
+     "skip_rate_3s_pct": 24.1,
+     "accounts_engaged": 55
+    }
+   ],
    "experiment": "baseline",
    "instagram_url": "https://www.instagram.com/reel/DhgOpUXyufl/"
   }
