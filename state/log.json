@@ -311,14 +311,15 @@
    "twist": "one giant hug opens the door, but Walter, the only man who ever got out, comes back for his umbrella and says 'by the way'",
    "structure": "the hero wants to leave a party behind a locked door, a race against a counter that one phrase resets, a legend about the one man who got out shows the way, and that man comes back for his umbrella and resets it for everybody",
    "duration": 44.9,
-   "status": "ready",
-   "youtube_id": null,
+   "status": "partial",
+   "youtube_id": "0sHKOYLOEoE",
    "instagram_id": null,
    "metrics": [],
    "experiment": "BET: first frame is a kid squeezed between two huggers and reaching for the locked door, and at 1.5 s the kid has a long white beard -> YouTube stayed from 58% (001) to 70%. Also: a spoken question about the viewer's family as last line (0 comments on both episodes); the long goodbye at the door, a moment every family knows (0 and 1 shares); shorter, 44.9 s (001 watched 71%); topic with fewer town-rule videos than the last slice or the thermostat; title and first line with the phrase people use, saying goodbye (search 1-2%); big faces, few small details (36% of 001's watch time on TV); new cover pose, purple, words on top. 002 was hardly shown on YouTube, so nothing is changed because of its YouTube numbers",
    "youtube_cover": false,
    "video_url": "https://github.com/ahmetcn67/hollow-pine/releases/download/ep-003-long-goodbye/final.mp4",
-   "cover_url": "https://github.com/ahmetcn67/hollow-pine/releases/download/ep-003-long-goodbye/cover.jpg"
+   "cover_url": "https://github.com/ahmetcn67/hollow-pine/releases/download/ep-003-long-goodbye/cover.jpg",
+   "youtube_url": "https://www.youtube.com/shorts/0sHKOYLOEoE"
   }
  ]
 }
