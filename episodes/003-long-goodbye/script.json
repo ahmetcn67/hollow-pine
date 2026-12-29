@@ -42,7 +42,7 @@
   { "text": "*Everybody*.", "gap": 0.2, "speed": 0.97 },
   { "text": "*Zero*!", "gap": 0.12 },
   { "text": "The door *opened*.", "gap": 0.12 },
-  { "text": "And in walked *Walter*.", "gap": 0.15 },
+  { "text": "And *Walter* walked in.", "gap": 0.15 },
   { "text": "He forgot his *umbrella*.", "gap": 0.15 },
   { "text": "And he said, oh, *by the way*...", "gap": 0.2 },
   { "text": "*413*.", "gap": 0.2, "speed": 0.93 },
