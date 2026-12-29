@@ -21,6 +21,21 @@ if not P.name.startswith('001'):   # rules since 2026-12-29
     for k, why in (('send', 'who would send this to whom, and why'), ('structure', 'the story skeleton in one sentence')):
         if len(str(s.get(k, '')).split()) < 6: bad.append(f'script.json "{k}": {why}')
 if re.search(r'tag (a|your|\d+) (friend|someone)|comment (yes|below if)|double tap|send this to', full + (P/'meta.json').read_text(encoding='utf8').lower() if (P/'meta.json').exists() else full): bad.append('begging for engagement')
+if P.name[:3].isdigit() and int(P.name[:3]) >= 3:   # the owner's order, since 2026-12-29
+    B = ['hook','lead','body1','loop1','body2','loop2','body3','cta']; b = s.get('beats', {}); at = [b.get(k) for k in B]
+    if list(b) != B or any(type(x) is not int for x in at): bad.append('script.json "beats": the first line number of ' + ', '.join(B) + ', in this order')
+    elif at[0] != 0 or any(y <= x for x, y in zip(at, at[1:])) or at[-1] != len(L)-1: bad.append('beats: hook starts at 0, every step has at least one line, cta is the last line only')
+    else:
+        for k in ('loop1','loop2'):
+            if at[B.index(k)+1] - b[k] > 2: bad.append(f'{k}: longer than 2 lines')
+        if f.exists() and len(d['lines']) == len(L):
+            T = [d['lines'][i]['start'] for i in at]
+            print('beats: ' + ' · '.join(f'{k} {t:.1f}s' for k, t in zip(B, T)))
+            if T[2] > 10: bad.append(f'lead drags: body1 starts at {T[2]:.1f}s, wanted by 8, at most 10')
+            if d['lines'][-1]['end'] - T[-1] > 2.5: bad.append('cta: longer than 2.5s')
+    if not L[-1].rstrip().endswith('?') or len(L[-1].split()) > 8: bad.append('cta: the last line must be one question of at most 8 words')
+    if len(s.get('loops', [])) != 2 or any(len(str(x).split()) < 6 for x in s.get('loops', [])): bad.append('script.json "loops": two sentences, the question each loop opens and the line that answers it')
+    if re.search(r"wait for it|you won't believe|wait (un)?til the end|watch (un)?til|stay (un)?til", full): bad.append('announced loop: open a real question instead')
 past = {}
 for q in P.parent.glob('*/script.json'):
     if q.parent != P:

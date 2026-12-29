@@ -4,12 +4,24 @@ Series: **Strange Rules in My Town** (@welcometohollowpine). English narration, 
 **Language (from the channel owner, always apply):** everything viewers can see on Instagram and YouTube is in English: narration, captions, signs and text inside the video, cover, titles, descriptions, tags, hashtags. Not one Turkish word. Only the report to the owner is in Turkish.
 
 ## Story rules (from the channel owner, always apply)
+**The order of every episode (owner's rule, 2026-12-29, from 003 on): hook → lead → body 1 → open loop → body 2 → open loop → body 3 → CTA.** All eight, in this order, in every episode. The older rules below stay in force inside these steps. Seconds are a guide for a 45-48 s film; stretch them with the length.
+1. `hook` (0-3 s): the first line is the rule, the trouble is in the first frame.
+2. `lead` (3-8 s): why it hits the hero and what is lost if it goes wrong. It leaves the viewer with the one question of the film. No background story.
+3. `body1` (8-17 s): the first attempt or event, and it backfires.
+4. `loop1` (1-2 lines): opens a new question and does not answer it at once ("I reached for the crumb, and it was gone.").
+5. `body2` (19-29 s): it gets bigger while that question is still open.
+6. `loop2` (1-2 lines): a second, bigger question that carries into the finale.
+7. `body3` (31-45 s): answers the hook's question and both loops, with the biggest surprise and the biggest laugh at its end.
+8. `cta` (the last line, at most 8 words and 2.5 s): one short question to the viewer from inside the story, about what they would do ("Would you take it?"). It can honestly be answered in a comment, and it leads straight back into the first line, so the film loops. Read the last line and the first line aloud together: they must sound like one conversation. A different question every time.
+An open loop is a real question of the story: something seen or said that the viewer wants explained. Not an announcement ("wait for it", "you won't believe what happened next"). Every loop is closed before the CTA; nothing is left for the next episode.
+`script.json` says where each step starts, as line numbers from 0: `"beats": {"hook":0,"lead":1,"body1":4,"loop1":9,"body2":11,"loop2":16,"body3":18,"cta":26}`, and `"loops"`: two sentences, each naming the question and the line that answers it. The order is fixed, the story in it is not: "A different story every time" still holds.
+
 **Hook:** say the topic sooner · promise one thing · show it on screen.
  The first sentence IS the rule (at most 9 words, over before 3 s), and the thing it talks about is visible in the first frame. By 5 s the viewer knows the one question the video will answer. No greeting, no setup.
 **Middle:** make the question stronger · don't drag it out · rehook every few seconds.
  Each attempt fails in a new way and raises the stakes. A new picture every 1-3 s; a joke, reversal or new problem at least every 5 s. Cut any line that doesn't change the situation. Plant the thing that will solve the ending as a throwaway joke.
 **Ending:** answer the question · save the best for last · cut the goodbye.
- Answer the hook's question clearly, then land the biggest laugh as the very last line, ideally turning the rule against someone new so the video loops into its first line. Stop within 1 s of it. No "follow", no "part two", no moral.
+ Answer the hook's question clearly, then land the biggest laugh as the last line of `body3`, ideally turning the rule against someone new. Only the `cta` question comes after it; the picture stays on the joke or its result. Stop within 1 s of the question. No "follow", no "part two", no moral.
 
 **First second (most viewers who leave, leave here):** the very first frame already shows the trouble, not the calm before it: a face in shock or a rule being broken right now, next to the device, understandable without sound. The picture changes clearly (cut, jump, something falls or flips) by 1.2 s and again by 2.5 s. Never open on a cheerful group picture (001 did that for 2.5 s). Write 5 different first lines, compare them (specific? something at stake? an open question? shown in one picture?) and keep the best; the five go into `script.json` as `"hooks"`.
 **Worth sending to a friend:** every episode has one moment about something everybody knows (a parent's silly rule, a neighbour, school, waiting in line, being the new one), pushed to the absurd. `"send"` in `script.json` says who would send it to whom, and why. If there is no honest answer, the idea is too weak: take another. Never beg for it ("tag a friend", "comment YES", "send this to…"): Instagram shows such posts to fewer people.
