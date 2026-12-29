@@ -1,5 +1,10 @@
 {
- "engine": "kokoro",
+ "engine": "pocket",
+ "pocket": {
+  "voice": "paul",
+  "model": "english",
+  "speed": 1.08
+ },
  "kokoro": {
   "voice": "am_michael",
   "speed": 1.14

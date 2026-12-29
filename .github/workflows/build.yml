@@ -25,7 +25,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12', cache: pip, cache-dependency-path: tools/requirements.txt }
       - uses: actions/cache@v4
-        with: { path: "~/.faceless-shorts/kokoro\n~/.cache/huggingface", key: voice-kokoro1-whisper-base }
+        with: { path: "~/.faceless-shorts/kokoro\n~/.cache/huggingface", key: voice-pocket4-kokoro1-whisper-base }
       - name: Tools and voice
         run: |
           (sudo apt-get update -qq && sudo apt-get install -yqq ffmpeg) > /dev/null &

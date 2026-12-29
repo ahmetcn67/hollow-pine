@@ -1,7 +1,8 @@
 """Narration + word timings. python tools/voice.py episodes/<ep>
 script.json: {"voice","speed","say":{"413":"four thirteen"},"lines":[{"text","speed"?,"gap"? (silence after, s)}]}
 Consecutive lines without sentence-ending punctuation are spoken in one breath, so the delivery stays natural.
-Voice: state/voice.json. "engine" kokoro (free) or elevenlabs (tools/eleven.py, paid, needs ELEVENLABS_API_KEY; if it fails the whole episode is spoken by Kokoro)."""
+Voice: state/voice.json. "engine" pocket (tools/pocket.py, free, the owner's choice), kokoro (free) or elevenlabs (tools/eleven.py, paid, needs ELEVENLABS_API_KEY).
+If the chosen one fails, the whole episode is spoken by Kokoro."""
 import sys, json, re, difflib, os, subprocess
 from pathlib import Path
 import numpy as np, soundfile as sf
@@ -18,14 +19,20 @@ for i, l in enumerate(s['lines']):
     if re.search(r'[.!?]["*]*$', l['text']) : groups.append(cur); cur = []
 if cur: groups.append(cur)
 text = lambda g: ' '.join(spoken(t) for i in g for t in s['lines'][i]['text'].split())
-el = kok = None; cfg = json.loads((Path(__file__).parent.parent/'state/voice.json').read_text(encoding='utf8')); kv = cfg['kokoro']
-if cfg['engine'] != 'elevenlabs': pass
+el = kok = pk = None; sys.path.insert(0, str(Path(__file__).parent)); cfg = json.loads((Path(__file__).parent.parent/'state/voice.json').read_text(encoding='utf8')); kv = cfg['kokoro']
+if cfg['engine'] == 'pocket':
+    try:
+        import pocket
+        heard = lambda x: ' '.join(q.text for q in wh.transcribe(np.interp(np.arange(0, len(x), 1.5), np.arange(len(x)), x).astype(np.float32), language='en')[0])
+        pk = pocket.speak([(text(g), s['lines'][g[0]].get('speed', 1)) for g in groups], cfg['pocket'], heard, say); print('voice: Pocket TTS', cfg['pocket']['voice'])
+    except Exception as x: print('VOICE FALLBACK: Pocket TTS failed, Kokoro is used:', repr(x)[:300])
+elif cfg['engine'] != 'elevenlabs': pass
 elif os.environ.get('ELEVENLABS_API_KEY', '').strip():
-    sys.path.insert(0, str(Path(__file__).parent)); import eleven
+    import eleven
     try: el = eleven.speak([(text(g), s['lines'][g[0]].get('speed', 1)) for g in groups])
     except eleven.Failed as x: print('VOICE FALLBACK: ElevenLabs failed, Kokoro is used:', x)
 else: print('VOICE FALLBACK: no ELEVENLABS_API_KEY, Kokoro is used')
-if not el:
+if not el and not pk:
     print('voice: Kokoro', kv['voice'])
     from kokoro_onnx import Kokoro
     K = Path.home()/'.faceless-shorts/kokoro'; kok = Kokoro(str(K/'kokoro-v1.0.onnx'), str(K/'voices-v1.0.bin'))
@@ -33,6 +40,7 @@ audio = [np.zeros(int(.08*SR))]; pos = len(audio[0]); words = []; lines = {}
 for gi, g in enumerate(groups):
     toks = [(i, t, spoken(t)) for i in g for t in s['lines'][i]['text'].split()]
     if el: a, cb, ce = el[gi]
+    elif pk: a = pk[gi]
     else: a, _ = kok.create(text(g), voice=kv['voice'], speed=s['lines'][g[0]].get('speed', 1) * kv['speed'], lang='en-gb' if kv['voice'][0] == 'b' else 'en-us')
     a = np.asarray(a, float).squeeze(); nz = np.where(np.abs(a) > .012)[0]; cut = max(0, nz[0]-480); a = a[cut:nz[-1]+1400]; D = len(a)/SR
     seg, _ = wh.transcribe(np.interp(np.arange(0, len(a), 1.5), np.arange(len(a)), a).astype(np.float32), word_timestamps=True, language='en')

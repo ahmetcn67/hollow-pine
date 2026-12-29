@@ -37,6 +37,7 @@ if m.exists():
     for k, lo, hi in (('youtube_description', 3, 3), ('instagram_caption', 3, 5)):
         n = len(re.findall(r'#\w+', j[k]))
         if not lo <= n <= hi: bad.append(f'{k}: {n} hashtags, wanted {lo}-{hi}')
+    if not P.name.startswith('001') and 'Voice: Pocket TTS by Kyutai, VCTK Corpus (CC BY 4.0)' not in j['youtube_description']: bad.append('youtube_description: the voice credit is missing: Voice: Pocket TTS by Kyutai, VCTK Corpus (CC BY 4.0)')
     if len(','.join(j['tags'])) > 450: bad.append('tags: over 450 characters together')
     if re.search(r'roblox|minecraft|fortnite|disney|pixar|lego', json.dumps(j).lower()): bad.append('meta.json names another brand')
     if len(j['instagram_caption']) > 2000: bad.append('Instagram caption too long')

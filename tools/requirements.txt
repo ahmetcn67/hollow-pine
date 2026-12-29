@@ -1,6 +1,10 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
 kokoro-onnx==0.7.0
 faster-whisper==1.2.1
 numpy==2.5.5
 soundfile==0.14.0
 onnxruntime==1.32.0
 ctranslate2==4.9.5
+torch==2.16.0+cpu
+pocket-tts==4.0.1
+tokenizers==0.22.2
