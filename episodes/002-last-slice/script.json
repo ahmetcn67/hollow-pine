@@ -1,0 +1,132 @@
+{
+ "title": "The Last Slice",
+ "hooks": [
+  "Never take the last slice in my town.",
+  "I took the last slice, and that's illegal.",
+  "In my town, the last slice is a trap.",
+  "One slice left, and nobody may touch it.",
+  "Whoever eats the last slice washes every dish."
+ ],
+ "send": "to the friend, roommate or parent who cuts the last slice in half, then in half again, instead of just taking it",
+ "structure": "the hero breaks the rule in the first second and finds a loophole, the whole town copies it in a polite standoff until only a crumb is left, an ant nobody noticed takes the punishment, his family does it, and he leaves a new last slice",
+ "voice": "paul",
+ "speed": 1.08,
+ "music": "bounce",
+ "tail": 0.3,
+ "say": {},
+ "lines": [
+  {
+   "text": "Never take the *last slice* in my town.",
+   "gap": 0.1
+  },
+  {
+   "text": "I just *did*.",
+   "gap": 0.2,
+   "speed": 0.97
+  },
+  {
+   "text": "Whoever *finishes* the pizza washes *everybody's* dishes.",
+   "gap": 0.1
+  },
+  {
+   "text": "That's *four hundred* plates.",
+   "gap": 0.12
+  },
+  {
+   "text": "And nobody goes *home* until the pizza is *gone*.",
+   "gap": 0.15
+  },
+  {
+   "text": "So I ate *half*, and put the rest *back*.",
+   "gap": 0.12
+  },
+  {
+   "text": "The president checked the *rule book*.",
+   "gap": 0.12
+  },
+  {
+   "text": "*Legal*.",
+   "gap": 0.2,
+   "speed": 0.95
+  },
+  {
+   "text": "So the dentist ate *half* of my half.",
+   "gap": 0.1
+  },
+  {
+   "text": "The chef ate half of *that*.",
+   "gap": 0.1
+  },
+  {
+   "text": "Mrs. Miller brought a *ruler*.",
+   "gap": 0.12
+  },
+  {
+   "text": "Even *Gary* had some. Gary's an *ant*.",
+   "gap": 0.2
+  },
+  {
+   "text": "By *midnight*, we were fighting over a *crumb*.",
+   "gap": 0.12
+  },
+  {
+   "text": "The teacher cut it under a *microscope*.",
+   "gap": 0.12
+  },
+  {
+   "text": "And I really needed the *bathroom*.",
+   "gap": 0.2
+  },
+  {
+   "text": "So I said, *fine*. I'll do the *dishes*.",
+   "gap": 0.12
+  },
+  {
+   "text": "I reached for the *crumb*,",
+   "gap": 0.05
+  },
+  {
+   "text": "and it was *gone*.",
+   "gap": 0.2,
+   "speed": 0.97
+  },
+  {
+   "text": "We searched every *pocket*. Every *beard*.",
+   "gap": 0.15
+  },
+  {
+   "text": "Then somebody *burped*.",
+   "gap": 0.25
+  },
+  {
+   "text": "*Gary*.",
+   "gap": 0.2,
+   "speed": 0.93
+  },
+  {
+   "text": "Four hundred plates. One *ant*.",
+   "gap": 0.15
+  },
+  {
+   "text": "So Gary called his *cousins*.",
+   "gap": 0.08
+  },
+  {
+   "text": "All *ten thousand* of them.",
+   "gap": 0.15
+  },
+  {
+   "text": "We were so happy, we bought Gary a whole *pizza*.",
+   "gap": 0.12
+  },
+  {
+   "text": "He ate *seven* slices,",
+   "gap": 0.12
+  },
+  {
+   "text": "and left *one*.",
+   "gap": 0.75,
+   "speed": 0.95
+  }
+ ]
+}
