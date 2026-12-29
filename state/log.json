@@ -127,15 +127,17 @@
    "twist": "Gary the ant ate the crumb, his 10,000 cousins do the dishes, then he leaves one slice of his thank-you pizza",
    "structure": "the hero breaks the rule in the first second and finds a loophole, the whole town copies it in a polite standoff until only a crumb is left, an ant nobody noticed takes the punishment, his family does it, and he leaves a new last slice",
    "duration": 47.6,
-   "status": "partial",
-   "youtube_id": null,
+   "status": "published",
+   "youtube_id": "kH0CjpPG9uA",
    "instagram_id": "18380516023241811",
    "metrics": [],
    "experiment": "because of 001: starts on the bite with the town in shock (58% stayed), new picture at 0.6 s and 2.0 s; 47.6 s instead of 53.4 s (71% / 57% watched); a moment everybody knows, halving the last slice (0 shares); a question about the viewer's own habit (0 comments, 1 save); last picture leads back into the first line (loop); rule in the title's first words; new set, colours and cover pose",
    "video_url": "https://github.com/ahmetcn67/hollow-pine/releases/download/ep-002-last-slice/final.mp4",
    "cover_url": "https://github.com/ahmetcn67/hollow-pine/releases/download/ep-002-last-slice/cover.jpg",
    "youtube_cover": false,
-   "instagram_url": "https://www.instagram.com/reel/DhhfxihBsjB/"
+   "instagram_url": "https://www.instagram.com/reel/DhhfxihBsjB/",
+   "youtube_url": "https://www.youtube.com/shorts/kH0CjpPG9uA",
+   "published_at": "2026-12-29T11:03:16+03:00"
   }
  ]
 }
