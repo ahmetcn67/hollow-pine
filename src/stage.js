@@ -22,6 +22,7 @@ const CAST = { // ---- the regulars. Same look in every episode. ----
   banker: { shirt:'#3b82d0', trim:'#fff', top:'suit', tie:'#f2b52c', pants:'#2b355c', hair:'#2b1c18', style:'short', skin:'#7b4b33', h:1.06 },
   capkid: { shirt:'#f6ead0', trim:'#d9474f', top:'pine', pants:'#a34a5b', hair:'#a8482a', hat:'cap', hatCol:'#3465b8', freckles:true, skin:'#f5c6a0', h:.92 },
   teacher: { shirt:'#d9478a', trim:'#ffe3f0', top:'buttons', pants:'#444a78', hair:'#2b1a14', style:'bun', skin:'#a56c48', scarf:'#ffd34d' },
+  walter: { shirt:'#ffcf24', trim:'#c98a12', top:'buttons', pants:'#3a4a63', hair:'#b9b4c4', style:'short', stache:true, blush:true, skin:'#f3c3a0', h:1.04, shoe:'#e2483d' }, // from 003, the only man who ever got out
   baby: { shirt:'#9fd8ef', trim:'#fff', top:'stripe', pants:'#9fd8ef', hair:'#e0a04a', style:'curl', blush:true, skin:'#fbd3b0', h:.62 } };
 const TOWNIES = ['miller','chef','curly','dentist','blonde','neighbor','bob','banker','capkid','teacher'];
 export const SPOTS = [[-2.35,0,-.9],[-1.55,0,-.55],[1.65,0,-.6],[2.5,0,-1],[-2.05,.34,-2.6],[-1.1,.34,-2.6],[-.15,.34,-2.6],[.85,.34,-2.6],[1.85,.34,-2.6],[2.8,.34,-2.65],

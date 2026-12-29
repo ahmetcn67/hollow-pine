@@ -9,7 +9,7 @@
  ],
  "send": "to the mom, dad or grandma who says 'okay, we're leaving' and then talks at the door for another hour",
  "structure": "the hero wants to leave a party behind a locked door, a race against a counter that one phrase resets, a legend about the one man who got out shows the way, and that man comes back for his umbrella and resets it for everybody",
- "beats": { "hook": 0, "lead": 1, "body1": 4, "loop1": 8, "body2": 10, "loop2": 16, "body3": 18, "cta": 26 },
+ "beats": { "hook": 0, "lead": 1, "body1": 4, "loop1": 8, "body2": 10, "loop2": 16, "body3": 18, "cta": 27 },
  "loops": [
   "How did Walter, the only man who ever got out, do it? Answered by 'One hug. Everybody.' and by Walter himself at the door",
   "What did the kid see in Walter's picture, and will it open the door? Answered by 'One hug. Everybody. Zero. The door opened.'"
@@ -42,10 +42,11 @@
   { "text": "*Everybody*.", "gap": 0.2, "speed": 0.97 },
   { "text": "*Zero*!", "gap": 0.12 },
   { "text": "The door *opened*.", "gap": 0.12 },
-  { "text": "And there was *Walter*.", "gap": 0.15 },
+  { "text": "And in walked *Walter*.", "gap": 0.15 },
   { "text": "He forgot his *umbrella*.", "gap": 0.15 },
   { "text": "And he said, oh, *by the way*...", "gap": 0.2 },
-  { "text": "*413*.", "gap": 0.3, "speed": 0.93 },
+  { "text": "*413*.", "gap": 0.2, "speed": 0.93 },
+  { "text": "Now *Walter* lives here *too*.", "gap": 0.3 },
   { "text": "How long do goodbyes take in *your* family?", "gap": 0.3 }
  ]
 }
