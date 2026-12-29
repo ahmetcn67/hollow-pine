@@ -9,3 +9,4 @@ episodes/*/renders/
 episodes/*/review/
 *.wav
 *.mp4
+skills-lock.json

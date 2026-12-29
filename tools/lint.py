@@ -15,16 +15,24 @@ if f.exists():
     for a, b in zip(W, W[1:]):
         if b['s'] - a['e'] > .7: warn.append(f"{b['s']-a['e']:.1f}s of silence before '{b['w']}'")
     if D - W[-1]['e'] > 1.4: bad.append('ending drags: more than 1.4s after the last word')
+if not P.name.startswith('001'):   # rules since 2026-12-29
+    if len(set(s.get('hooks', []))) < 5: bad.append('script.json "hooks": write 5 different first lines and keep the best')
+    elif s['lines'][0]['text'].replace('*','') not in [h.replace('*','') for h in s['hooks']]: bad.append('the first line is not one of "hooks"')
+    for k, why in (('send', 'who would send this to whom, and why'), ('structure', 'the story skeleton in one sentence')):
+        if len(str(s.get(k, '')).split()) < 6: bad.append(f'script.json "{k}": {why}')
+if re.search(r'tag (a|your|\d+) (friend|someone)|comment (yes|below if)|double tap|send this to', full + (P/'meta.json').read_text(encoding='utf8').lower() if (P/'meta.json').exists() else full): bad.append('begging for engagement')
 past = {}
 for q in P.parent.glob('*/script.json'):
     if q.parent != P:
         t = json.loads(q.read_text(encoding='utf8')); past[q.parent.name] = t.get('title','').lower()
         if t['lines'][0]['text'] == s['lines'][0]['text']: bad.append('same hook as ' + q.parent.name)
+        if s.get('structure') and s['structure'] == t.get('structure'): bad.append('same structure as ' + q.parent.name)
         if past[q.parent.name] == s.get('title','').lower(): bad.append('same title as ' + q.parent.name)
 m = P/'meta.json'
 if m.exists():
     j = json.loads(m.read_text(encoding='utf8'))
     if len(j['youtube_title']) > 70: bad.append('YouTube title over 70 characters')
+    elif len(j['youtube_title']) > 60: warn.append('YouTube title over 60 characters: search cuts it')
     if '#' in j['youtube_title']: bad.append('YouTube title: no hashtags')
     for k, lo, hi in (('youtube_description', 3, 3), ('instagram_caption', 3, 5)):
         n = len(re.findall(r'#\w+', j[k]))
