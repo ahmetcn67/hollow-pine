@@ -1,0 +1,51 @@
+{
+ "title": "The Long Goodbye",
+ "hooks": [
+  "In my town, goodbyes take *three days*.",
+  "Nobody leaves a party in my town. Ever.",
+  "My town won't let me go home.",
+  "I started saying goodbye on Tuesday.",
+  "In my town, leaving without a hug is illegal."
+ ],
+ "send": "to the mom, dad or grandma who says 'okay, we're leaving' and then talks at the door for another hour",
+ "structure": "the hero wants to leave a party behind a locked door, a race against a counter that one phrase resets, a legend about the one man who got out shows the way, and that man comes back for his umbrella and resets it for everybody",
+ "beats": { "hook": 0, "lead": 1, "body1": 4, "loop1": 8, "body2": 10, "loop2": 16, "body3": 18, "cta": 26 },
+ "loops": [
+  "How did Walter, the only man who ever got out, do it? Answered by 'One hug. Everybody.' and by Walter himself at the door",
+  "What did the kid see in Walter's picture, and will it open the door? Answered by 'One hug. Everybody. Zero. The door opened.'"
+ ],
+ "voice": "paul",
+ "speed": 1.08,
+ "music": "bounce",
+ "tail": 0.3,
+ "say": { "413": "four thirteen", "200": "two hundred", "100": "one hundred" },
+ "lines": [
+  { "text": "In my town, goodbyes take *three days*.", "gap": 0.12 },
+  { "text": "You have to hug *everybody*. That's *413* people.", "gap": 0.12 },
+  { "text": "And if anyone says *by the way*, you start *over*.", "gap": 0.15 },
+  { "text": "My *ice cream* was in the *car*.", "gap": 0.15 },
+  { "text": "So I hugged *fast*.", "gap": 0.08 },
+  { "text": "*200*. *100*. *Three*.", "gap": 0.12 },
+  { "text": "Then Mrs. Miller said, *by the way*, I got a new *knee*.", "gap": 0.2 },
+  { "text": "*413*.", "gap": 0.22, "speed": 0.95 },
+  { "text": "Only *one* man ever got out. *Walter*.", "gap": 0.12 },
+  { "text": "And nobody knew *how*.", "gap": 0.15 },
+  { "text": "So I tried the *window*.", "gap": 0.1 },
+  { "text": "The window had a *line*.", "gap": 0.15 },
+  { "text": "The dentist's been in it since *Easter*.", "gap": 0.12 },
+  { "text": "The president gets his *mail* there.", "gap": 0.15 },
+  { "text": "But I could see my *ice cream*.", "gap": 0.12 },
+  { "text": "So could the *goat*.", "gap": 0.22, "speed": 0.97 },
+  { "text": "Then I looked at *Walter's* picture again.", "gap": 0.08 },
+  { "text": "And I saw how he *did* it.", "gap": 0.18 },
+  { "text": "One *hug*.", "gap": 0.12 },
+  { "text": "*Everybody*.", "gap": 0.2, "speed": 0.97 },
+  { "text": "*Zero*!", "gap": 0.12 },
+  { "text": "The door *opened*.", "gap": 0.12 },
+  { "text": "And there was *Walter*.", "gap": 0.15 },
+  { "text": "He forgot his *umbrella*.", "gap": 0.15 },
+  { "text": "And he said, oh, *by the way*...", "gap": 0.2 },
+  { "text": "*413*.", "gap": 0.3, "speed": 0.93 },
+  { "text": "How long do goodbyes take in *your* family?", "gap": 0.3 }
+ ]
+}

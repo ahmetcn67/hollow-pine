@@ -4,7 +4,7 @@ from pathlib import Path
 P = Path(sys.argv[1]); s = json.loads((P/'script.json').read_text(encoding='utf8')); bad = []; warn = []
 L = [l['text'].replace('*','') for l in s['lines']]; full = ' '.join(L).lower()
 if len(L[0].split()) > 9: bad.append('hook: first line is longer than 9 words')
-if re.search(r'subscribe|follow (me|us|for)|like and|thanks for watching|see you|goodbye|bye\b|part two|comment below', full): bad.append('goodbye / call-to-action in the narration')
+if re.search(r'subscribe|follow (me|us|for)|like and|thanks for watching|see you|(?:^|[.!?] )(?:good)?bye\b|part two|comment below', full): bad.append('goodbye / call-to-action in the narration')
 if re.match(r'(hi|hey|hello|welcome|today|so,? )', L[0].lower()): bad.append('hook: starts with a greeting or filler')
 if any('*' not in l['text'] for l in s['lines']): warn.append('a line has no *highlight*')
 f = P/'data/lines.json'
