@@ -24,10 +24,17 @@ for q in P.parent.glob('*/script.json'):
 m = P/'meta.json'
 if m.exists():
     j = json.loads(m.read_text(encoding='utf8'))
-    if len(j['youtube_title']) > 90: bad.append('YouTube title over 90 characters')
+    if len(j['youtube_title']) > 70: bad.append('YouTube title over 70 characters')
+    if '#' in j['youtube_title']: bad.append('YouTube title: no hashtags')
+    for k, lo, hi in (('youtube_description', 3, 3), ('instagram_caption', 3, 5)):
+        n = len(re.findall(r'#\w+', j[k]))
+        if not lo <= n <= hi: bad.append(f'{k}: {n} hashtags, wanted {lo}-{hi}')
+    if len(','.join(j['tags'])) > 450: bad.append('tags: over 450 characters together')
+    if re.search(r'roblox|minecraft|fortnite|disney|pixar|lego', json.dumps(j).lower()): bad.append('meta.json names another brand')
     if len(j['instagram_caption']) > 2000: bad.append('Instagram caption too long')
-    if not 3 <= len(j['tags']) <= 15: bad.append('tags: wanted 3-15')
+    if not 10 <= len(j['tags']) <= 15: bad.append('tags: wanted 10-15')
 else: warn.append('meta.json not written yet')
+if (P/'shots.js').exists() and not (P/'cover.js').exists(): bad.append('no cover.js: every episode needs its own cover')
 v = P/'renders/final.mp4'
 if v.exists():
     o = subprocess.run(['ffprobe','-v','error','-show_entries','stream=codec_type,width,height,duration','-of','json',str(v)],capture_output=True,text=True).stdout; st = json.loads(o)['streams']
