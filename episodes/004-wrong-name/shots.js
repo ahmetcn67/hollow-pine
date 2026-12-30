@@ -2,7 +2,7 @@ import { list } from '../../src/stage.js';
 export default function (S) {
   const { L, Le, Wd, put, obj, hold, begin, shoot, props: p, prop, goat, seg, eo, eio, eob, lerp, clamp, blink, talk, stamp, bubble, cue } = S;
   const at = (i) => L(i) - .06, sn = Math.sin, ab = Math.abs, B = S.kit.B, M = S.kit.M;
-  const HALL = { wall:'#ffd23f', wall2:'#fbc52b', floor:'#c4703f', window:false }, BATH = { wall:'#7fdcf0', wall2:'#6fd0e6', floor:'#f4f6f8', window:false }, DENT = { wall:'#8be0b4', wall2:'#79d6a5', floor:'#e9eef2', window:false };
+  const HALL = { wall:'#ffd23f', wall2:'#fbc52b', floor:'#c4703f', window:false }, BATH = { wall:'#7fdcf0', wall2:'#6fd0e6', floor:'#f4f6f8', window:false }, DENT = { wall:'#22a58c', wall2:'#1c9780', floor:'#e9eef2', window:false };
   // ---- things stuck onto people: all hidden again at the start of every shot
   const worn = new Set();
   const wear = (n, part, k, f, pos = [0,0,0], sc = 1) => { const o = prop(k, f); (typeof n === 'string' ? S.person(n) : n)[part].add(o); o.position.set(...pos); o.rotation.set(0,0,0); o.scale.setScalar(sc); o.visible = true; worn.add(o); return o; };
@@ -25,7 +25,7 @@ export default function (S) {
 
   /** goat on a crate, looking to the right; the tag flies out of its mouth */
   const crate = (x, z, ry = 0) => obj(prop('crate',()=>{ const o = new S.THREE.Group(), w = M('#b9783f'), d = M('#8a5426'); B(o,1.05,.72,1.05,w,0,.36,0,.04); for (const y of [.12,.6]) B(o,1.09,.12,1.09,d,0,y,0,.03); return o; }),[x,0,z],ry);
-  const cough = (t, c, v, side) => { const q = seg(t,c-.25,c+.05), k = seg(t,c+.05,c+.55); obj(goat,[side*-.38,.72,.6],side*.75,1.35); goatHead(-.35*q*(1-seg(t,c+.03,c+.12))+.35*seg(t,c+.03,c+.12)*(1-seg(t,c+.3,c+.6))+sn(t*40)*.05*q*(1-k),0,sn(t*34)*.06*q*(1-k)); if (k > 0) { const o = obj(flyTag(v),[lerp(side*.12,side*.5,eo(k)),lerp(1.85,side>0?1.75:1.42,k)+.75*k*(1-k)*2,lerp(1.4,2.35,k)],0,lerp(.35,.8,eo(k))); o.rotation.set(0,Math.PI+lerp(-7,-.35*side,eo(k)),side*.2); } };
+  const cough = (t, c, v, side) => { const q = seg(t,c-.25,c+.05), k = seg(t,c+.05,c+.55); obj(goat,[side*-.38,.72,.6],side*.75,1.35); goatHead(-.35*q*(1-seg(t,c+.03,c+.12))+.35*seg(t,c+.03,c+.12)*(1-seg(t,c+.3,c+.6))+sn(t*40)*.05*q*(1-k),0,sn(t*34)*.06*q*(1-k)); if (k > 0) { const o = obj(flyTag(v),[lerp(side*.12,side*.5,eo(k)),lerp(1.85,side>0?1.75:1.42,k)+.75*k*(1-k)*2,lerp(1.4,2.35,k)],0,lerp(.35,.8,eo(k))); o.rotation.set(0,Math.PI-.35*side,side*(.2+(1-eo(k))*6)); } };
 
   return list(S, [
   [0, 'stuck', (lt,d,t,k) => { street(); granny(); const q = 1-eo(seg(lt,0,.2)); put('hero',[.22,0,2.3],.05,{ mood:'shock', look:[0,.55], armL:[.35,.55,.6,sn(t*26)*.2], armR:[.35,.55,.6,-sn(t*26)*.2], head:[.06,0,sn(t*24)*.04] }); put('president',[-.92,0,1.75],.5,{ mood:'happy', look:[.5,0], armR:[1.35-q*.25,.05,.1], armL:[0,.12] }); group(t,[['miller',1.25,1.0],['neighbor',.55,.2]],(i)=>({ mood:'happy', armL:[1.2,-.3,.9,sn(t*20)*.3], armR:[1.2,-.3,.9,-sn(t*20)*.3] })); shoot([.0,1.55,6.9],[.05,1.5,6.2],[-.15,1.5,1.5],[-.1,1.45,1.5],eo(k),{fov:42,shake:q}); }],
