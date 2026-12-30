@@ -476,7 +476,7 @@
    "instagram_id": null,
    "metrics": [],
    "experiment": "BET: first frame outdoors in daylight with a big readable name tag (GRANDMA) on a kid in a wig, a joke that works without sound -> Instagram skipped within 3 s from 30.4% (003) to 25% or less, and YouTube stayed to 70% once it can be read (001: 58%). Also: one thread with two clues instead of a counter (003 watched 38% on Instagram); biggest laugh 6 s before the end (003: 1.2 likes per 100 views, 001: 1.7); a question with a short funny personal answer (0 comments on three films); called the wrong name and hand-me-downs as the thing to send (0 shares); last picture is a tag held out to the viewer, the first is a tag; title and text with 'got my name wrong'; angry face and a readable tag on a yellow cover",
-   "youtube_cover": false,
+   "youtube_cover": true,
    "video_url": "https://github.com/ahmetcn67/hollow-pine/releases/download/ep-004-wrong-name/final.mp4",
    "cover_url": "https://github.com/ahmetcn67/hollow-pine/releases/download/ep-004-wrong-name/cover.jpg",
    "youtube_publish_at": "2026-12-30T20:00:00+03:00",
