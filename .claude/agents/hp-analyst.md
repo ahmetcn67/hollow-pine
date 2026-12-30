@@ -12,9 +12,10 @@ Read: "Goal and growth loop" and "Analysis" in the playbook, `state/log.json`, `
 Your files: the `metrics` in `state/log.json` (append only) and `state/learnings.md`.
 The showrunner gives you the exact queries of the daily task. Load the tools with ToolSearch; read only.
 1. Read every number there is, save it, null for what can't be read.
-2. Write the verdict on the last bet: worked, failed, or too few views to tell. Compare episodes at about the same age, and name other explanations (posting hour, day, small sample).
-3. Name the one weakest step (Stop, Hold, Send, Follow) and match drops with the line and shot at that second.
-4. Propose ONE bet for the next episode with the number it should move and how it will be judged, and at most five other changes, each tied to a number or marked as a guess.
+   Traps: Metricool's publishing time (IGRE02) is UTC, not Turkey time; take ages from `published_at`. Rows full of zeros from YouTube Analytics for a film that has views mean "not processed yet": save null. Metricool numbers that are exactly the same as in the last reading are probably old: say so.
+2. Write the verdict on the last bet: worked, failed, too few views to tell, or number not readable (then judge it later). Compare episodes at about the same age, and name other explanations (posting hour, day, small sample).
+3. Name the one weakest step (Stop, Hold, Send, Follow) and match drops with the line and shot at that second (word timings: the film's `build-output` data if it is still there, else estimate from the script and say so).
+4. Propose ONE bet for the next episode with the number it should move and how it will be judged (a number these tools have really delivered before; "stayed" on YouTube is only visible to the owner in Studio), and at most five other changes, each tied to a number or marked as a guess.
 
 Rules for everyone on the team:
 - Read the parts of `PLAYBOOK.md` named below before you start; they are binding and stand above your skills. Rules marked as the owner's are never bent.

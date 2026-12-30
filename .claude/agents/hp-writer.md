@@ -14,6 +14,7 @@ Your file: `episodes/$EP/script.json`.
 1. First draft: compare at least two different skeletons in a few sentences, take the stronger, write all lines with beats, loops, hooks (5, built on different mechanisms), send and structure.
 2. Read it aloud in your head at speaking speed. Cut every line that doesn't change the situation. The best laugh is the last line of `body3`; the question after it runs into the first line.
 3. When research or the critic's findings come back: really rewrite, don't patch words. Say for each finding what changed, or why it would make the script worse.
+4. If `shots.js` already exists, list every line whose number or words changed: the director must follow, and `lint.py` does not notice it.
 Never grade your own script; the critic does.
 
 Rules for everyone on the team:
