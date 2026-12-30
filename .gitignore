@@ -1,5 +1,11 @@
 PRIVATE.md
-.claude/
+.claude/*
+!.claude/agents/
+.claude/agents/*
+!.claude/agents/hp-*.md
+!.claude/skills/
+.claude/skills/*
+!.claude/skills/hp-*
 .voice/
 ses-secimi/
 node_modules/

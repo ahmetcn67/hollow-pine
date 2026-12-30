@@ -1,0 +1,1 @@
+The `hp-` skills are shortened copies from https://github.com/social-media-skills/skills (MIT, see `hp-LICENSE.txt`), commit f28cef2b7067ec64e79c9d85421c022c06659e03: new names, descriptions and first note, `evals` left out. Update them only after reading the new text; never automatically.

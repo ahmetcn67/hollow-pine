@@ -40,6 +40,26 @@ Original work only: never reuse another channel's story, characters or shots. Ne
 6. **Quality standards:** the last gate, on the repaired version. Give 1-10 for: first second · clarity · laughs · surprise · worth sending · ending and loop (build: first frame · faces and signs readable · bottom free · variety of shots · sound and captions in time · cover at 120 px). Everything must be 8 or more, and every rule marked as the owner's must be kept. Under 8: back to step 5 with that point; after three rounds take another idea (script) or a simpler shot (build). `STANDARDS:` lists the scores and ends with PASS. The scores are your own honest judgement, not a measurement: never raise one without a change in the content.
 Order: the script must say PASS before the voice draft and before any shot is written; the build must say PASS on the last draft, before the final build. Changing a line after PASS means steps 4-6 again for that line. `lint.py` checks that the record is there; push `quality.md` with both PASS before starting the final build, or that build stops without a film. The report to the owner names in one line what each step changed.
 
+## Team (owner's rule, 2026-12-30: every stage has its own professional agent)
+The owner has asked for these agents, for every episode, without being asked again. They are in `.claude/agents/`, their skills in `.claude/skills/hp-*` (loaded by themselves). The daily task itself is the **showrunner**: it starts the agents one after the other with the Agent tool (`subagent_type` = the name, `run_in_background: false`), hands each one the episode's folder and the reports of the ones before, decides, commits, pushes, starts the cloud builds and answers for the film.
+
+| Stage | Agent | Product |
+|---|---|---|
+| 1 Numbers | `hp-analyst` (give it all queries from the daily task's prompt) | metrics, learnings, one bet |
+| 2 Topic | `hp-researcher` | three ranked ideas; the showrunner picks one |
+| 3 Script | `hp-writer` → `hp-researcher` (researches the draft) → `hp-writer` → `hp-critic` → `hp-writer` → `hp-critic` | `script.json`, PASS under `## Script` |
+| 4 Shots | `hp-director`, once the voice timings are there | `shots.js` |
+| 5 Cover and 6 Texts | `hp-cover`, `hp-seo` (may run at the same time, not together with the director) | `cover.js`, `meta.json` |
+| 7 Quality of the build | `hp-critic` on the draft's review sheets → the agent whose part is weak repairs it → `hp-critic` | PASS under `## Build` |
+| 8 Publishing | the separate publishing task, alone | nobody else ever publishes |
+
+- This is how the "Quality loop" is done from now on. The makers never grade their own work: scores and PASS in `quality.md` come from `hp-critic`, and the showrunner copies them unchanged. In step 7 send repairs to the same agent again; at most three rounds, as in the loop.
+- If `hp-critic` still says FAIL after three rounds and there is no time for another idea: the showrunner may go on with the best version when every score is 7 or more and no owner's rule is broken. Then it writes the critic's real scores and `PASS (showrunner's decision)` with the reason, and tells the owner. With a score under 7 or a broken rule nothing becomes `ready`.
+- The showrunner still looks at the last draft, the finished film and the cover with its own eyes. An agent's report is a claim, not a proof.
+- Two agents never write the same file at the same time. Only the showrunner commits and pushes.
+- Time: the film must be `ready` by 10:45 Turkey time. When it gets late, drop rounds, not checks. If an agent can't be started or fails twice, the showrunner does that stage itself by reading `.claude/agents/<name>.md` and its skills, and says so.
+- Add one line to `quality.md`: `TEAM:` with the agents that really ran. The report to the owner names in one line each what they contributed.
+
 ## Goal and growth loop (from the channel owner, 2026-12-29)
 Goal: views in the millions on YouTube and Instagram, **YouTube first**. Until then every episode learns from all the ones before it, fully automatically. When a choice helps one platform and hurts the other, take the one that helps YouTube. No one can promise the number; never report a hope as a result.
 1. **Every episode is one experiment.** `experiment` in `state/log.json` starts with one main bet: "BET: <one change> → <number it should move, from … to …>". Other improvements are welcome; the bet is the one that gets judged. The next analysis writes the verdict (worked / failed / too few views to tell) in `state/learnings.md`.
