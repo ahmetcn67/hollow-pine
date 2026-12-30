@@ -26,3 +26,5 @@ CONTROL: looked at every shot at 2-4 moments; weak were
 - "Mr. President!" seemed to come from Preston himself: the bubble now points to Mrs. Miller.
 - the backpack in the clock shot had no label: the shawl now hangs over it, which is also why nobody read it.
 - white teeth on a pale wall: darker wall. Handshake missed: hands meet.
+- last draft: the first GRANDMA tag was so big as it landed that it hid the kid; it now lands smaller.
+STANDARDS: first frame 9 · faces and signs readable 9 · bottom free 8 · variety of shots 8 · sound and captions in time 8 (checked by the timings and the cue list, not by ear) · cover at 120 px 9. PASS
