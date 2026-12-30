@@ -36,6 +36,12 @@ if P.name[:3].isdigit() and int(P.name[:3]) >= 3:   # the owner's order, since 2
     if not L[-1].rstrip().endswith('?') or len(L[-1].split()) > 8: bad.append('cta: the last line must be one question of at most 8 words')
     if len(s.get('loops', [])) != 2 or any(len(str(x).split()) < 6 for x in s.get('loops', [])): bad.append('script.json "loops": two sentences, the question each loop opens and the line that answers it')
     if re.search(r"wait for it|you won't believe|wait (un)?til the end|watch (un)?til|stay (un)?til", full): bad.append('announced loop: open a real question instead')
+if P.name[:3].isdigit() and int(P.name[:3]) >= 4:   # the owner's quality loop, since 2026-12-30
+    q = P/'quality.md'; parts = dict(re.findall(r'^## (Script|Build)[ \t]*\r?\n(.*?)(?=^## |\Z)', q.read_text(encoding='utf8') if q.exists() else '', re.M | re.S))
+    for part in ('Script', 'Build'):
+        t = parts.get(part, ''); miss = [k for k in ('RESEARCH:', 'CONTROL:', 'STANDARDS:') if k not in t]
+        if not miss and not re.search(r'\bPASS\b', t.split('STANDARDS:')[-1]): miss = ['PASS after STANDARDS:']
+        if miss: (bad if part == 'Script' or (P/'renders/final.mp4').exists() else warn).append(f'quality.md, {part}: missing ' + ', '.join(miss))
 past = {}
 for q in P.parent.glob('*/script.json'):
     if q.parent != P:
