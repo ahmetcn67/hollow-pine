@@ -1,0 +1,322 @@
+{
+ "duration": 49.502,
+ "cues": [
+  {
+   "t": 0.02,
+   "type": "stamp",
+   "gain": 0.8
+  },
+  {
+   "t": 1.14,
+   "type": "whoosh",
+   "gain": 0.4
+  },
+  {
+   "t": 1.46,
+   "type": "slam",
+   "gain": 0.8
+  },
+  {
+   "t": 1.968,
+   "type": "whoosh",
+   "gain": 0.42
+  },
+  {
+   "t": 3.128,
+   "type": "boing",
+   "gain": 0.8
+  },
+  {
+   "t": 3.667,
+   "type": "whoosh",
+   "gain": 0.42
+  },
+  {
+   "t": 3.837,
+   "type": "plop"
+  },
+  {
+   "t": 4.067,
+   "type": "pop"
+  },
+  {
+   "t": 4.307,
+   "type": "thud",
+   "gain": 0.6
+  },
+  {
+   "t": 4.986,
+   "type": "whoosh",
+   "gain": 0.42
+  },
+  {
+   "t": 6.712,
+   "type": "ding"
+  },
+  {
+   "t": 7.222,
+   "type": "whoosh",
+   "gain": 0.42
+  },
+  {
+   "t": 8.582,
+   "type": "pop"
+  },
+  {
+   "t": 9.393,
+   "type": "whoosh",
+   "gain": 0.42
+  },
+  {
+   "t": 10.173,
+   "type": "zip"
+  },
+  {
+   "t": 10.692,
+   "type": "whoosh",
+   "gain": 0.42
+  },
+  {
+   "t": 13.172,
+   "type": "ding",
+   "gain": 0.8
+  },
+  {
+   "t": 13.59,
+   "type": "whoosh",
+   "gain": 0.42
+  },
+  {
+   "t": 13.71,
+   "type": "sparkle",
+   "gain": 0.6,
+   "dur": 0.6
+  },
+  {
+   "t": 15.435,
+   "type": "plop"
+  },
+  {
+   "t": 15.715,
+   "type": "boing"
+  },
+  {
+   "t": 16.456,
+   "type": "whoosh",
+   "gain": 0.42
+  },
+  {
+   "t": 16.996,
+   "type": "gulp"
+  },
+  {
+   "t": 17.296,
+   "type": "gulp",
+   "gain": 0.6
+  },
+  {
+   "t": 18.024,
+   "type": "whoosh",
+   "gain": 0.42
+  },
+  {
+   "t": 18.294,
+   "type": "inhale",
+   "dur": 0.3,
+   "gain": 0.6
+  },
+  {
+   "t": 18.544,
+   "type": "pop"
+  },
+  {
+   "t": 20.286,
+   "type": "stamp",
+   "gain": 0.6
+  },
+  {
+   "t": 21.054,
+   "type": "whoosh",
+   "gain": 0.42
+  },
+  {
+   "t": 21.454,
+   "type": "boing",
+   "gain": 0.4
+  },
+  {
+   "t": 22.747,
+   "type": "slam",
+   "gain": 0.6
+  },
+  {
+   "t": 23.544,
+   "type": "whoosh",
+   "gain": 0.42
+  },
+  {
+   "t": 26.024,
+   "type": "zip"
+  },
+  {
+   "t": 26.124,
+   "type": "pop"
+  },
+  {
+   "t": 26.443,
+   "type": "whoosh",
+   "gain": 0.42
+  },
+  {
+   "t": 26.743,
+   "type": "pop"
+  },
+  {
+   "t": 27.503,
+   "type": "ding",
+   "gain": 0.7
+  },
+  {
+   "t": 27.972,
+   "type": "whoosh",
+   "gain": 0.42
+  },
+  {
+   "t": 28.402,
+   "type": "inhale",
+   "dur": 0.3,
+   "gain": 0.6
+  },
+  {
+   "t": 28.652,
+   "type": "pop"
+  },
+  {
+   "t": 29.53,
+   "type": "whoosh",
+   "gain": 0.42
+  },
+  {
+   "t": 31.23,
+   "type": "boing",
+   "gain": 0.6
+  },
+  {
+   "t": 32.044,
+   "type": "slam",
+   "gain": 0.8
+  },
+  {
+   "t": 32.706,
+   "type": "whoosh",
+   "gain": 0.42
+  },
+  {
+   "t": 32.926,
+   "type": "bubbles",
+   "dur": 1.6,
+   "gain": 0.8
+  },
+  {
+   "t": 34.586,
+   "type": "ding",
+   "gain": 0.7
+  },
+  {
+   "t": 35.056,
+   "type": "whoosh",
+   "gain": 0.42
+  },
+  {
+   "t": 35.716,
+   "type": "thud",
+   "gain": 0.7
+  },
+  {
+   "t": 37.316,
+   "type": "sparkle",
+   "gain": 0.5,
+   "dur": 0.5
+  },
+  {
+   "t": 39.142,
+   "type": "whoosh",
+   "gain": 0.42
+  },
+  {
+   "t": 39.262,
+   "type": "tock"
+  },
+  {
+   "t": 39.562,
+   "type": "tock"
+  },
+  {
+   "t": 39.862,
+   "type": "tock"
+  },
+  {
+   "t": 40.862,
+   "type": "pop"
+  },
+  {
+   "t": 41.377,
+   "type": "whoosh",
+   "gain": 0.42
+  },
+  {
+   "t": 41.447,
+   "type": "inhale",
+   "dur": 0.8,
+   "gain": 0.9
+  },
+  {
+   "t": 42.454,
+   "type": "slam",
+   "gain": 0.9
+  },
+  {
+   "t": 42.504,
+   "type": "boing",
+   "gain": 0.8
+  },
+  {
+   "t": 43.117,
+   "type": "whoosh",
+   "gain": 0.42
+  },
+  {
+   "t": 43.577,
+   "type": "gulp",
+   "gain": 0.7
+  },
+  {
+   "t": 45.31,
+   "type": "stamp"
+  },
+  {
+   "t": 46.35,
+   "type": "slam",
+   "gain": 0.8
+  },
+  {
+   "t": 46.4,
+   "type": "ding"
+  },
+  {
+   "t": 47.135,
+   "type": "whoosh",
+   "gain": 0.42
+  },
+  {
+   "t": 47.255,
+   "type": "boing",
+   "gain": 0.4
+  },
+  {
+   "t": 47.555,
+   "type": "pop",
+   "gain": 0.6
+  }
+ ]
+}

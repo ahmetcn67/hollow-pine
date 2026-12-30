@@ -1,0 +1,175 @@
+== voice
+LISTEN: "At 5:59, he read it off my backpack." was heard as "At 559 he read it off my backpack." (0.74): reword it
+voice: Pocket TTS paul
+  0.10  heard: in my town a wrong name is forever
+  2.09  heard: the president just called me grandma
+  3.79  heard: so now i am grandma
+  5.11  heard: unless somebody says my real name by 6
+  7.34  heard: but i'm new nobody knows it
+  9.51  heard: and i'm not allowed to tell
+ 10.81  heard: so i gave them a hint it starts with a b
+ 13.71  heard: banana said the dentist
+ 15.44  heard: grandma banana
+ 16.58  heard: so the goat ate my name tag
+ 18.14  heard: then he coughed up somebody else's
+ 19.87  heard: it said dennis
+ 21.17  heard: we don't have a dennis
+ 22.41  heard: we have a dentist
+ 23.66  heard: he's not a dentist somebody just heard it wrong
+ 26.56  heard: and he pulled four of my teeth
+ 28.09  heard: then the goat coughed up one more
+ 29.65  heard: and the president said please don't read that
+ 32.04  heard: preston
+ 32.83  heard: mr preston only came here to fix a sink
+ 35.18  heard: so we made a deal i keep his secret and he says my name
+ 39.26  heard: at 559 he read it off my backpack
+ 41.50  heard: nice and loud
+ 42.45  heard: barbara
+ 43.24  heard: that's my sister's backpack
+ 44.77  heard: so now i'm barbara forever
+ 47.26  heard: what do people call you by mistake
+ 0   0.10-  1.95 In my town, a wrong name is *forever*.
+ 1   2.09-  3.65 The president just called me *Grandma*.
+ 2   3.79-  4.94 So now I *am* Grandma.
+ 3   5.11-  7.17 Unless somebody says my *real* name by *six*.
+ 4   7.34-  9.39 But I'm *new*. *Nobody* knows it.
+ 5   9.51- 10.67 And I'm not allowed to *tell*.
+ 6  10.81- 13.54 So I gave them a *hint*. It starts with a *B*.
+ 7  13.71- 15.22 *Banana*, said the dentist.
+ 8  15.44- 16.38 Grandma *Banana*.
+ 9  16.58- 18.00 So the goat *ate* my name tag.
+10  18.14- 19.65 Then he coughed up somebody *else's*.
+11  19.87- 21.03 It said, *Dennis*.
+12  21.17- 22.19 We don't *have* a Dennis.
+13  22.41- 23.39 We have a *dentist*.
+14  23.66- 26.42 He's not a dentist! Somebody just heard it *wrong*.
+15  26.56- 27.87 And he pulled *four* of my *teeth*.
+16  28.09- 29.51 Then the goat coughed up one *more*.
+17  29.65- 31.82 And the president said, please don't *read* that.
+18  32.04- 32.61 *Preston*.
+19  32.83- 34.98 Mr. *Preston* only came here to fix a *sink*.
+20  35.18- 39.12 So we made a *deal*. I keep his *secret*, and he says my *name*.
+21  39.26- 41.38 At *5:59*, he read it off my *backpack*.
+22  41.50- 42.28 Nice and *loud*.
+23  42.45- 42.97 *Barbara*!
+24  43.24- 44.55 That's my *sister's* backpack.
+25  44.77- 46.94 So now I'm *Barbara*. *Forever*.
+26  47.26- 48.90 What do people call *you* by mistake?
+duration 49.502 · words 164 · wpm 199
+== lint
+beats: hook 0.1s · lead 2.1s · body1 7.3s · loop1 18.1s · body2 19.9s · loop2 28.1s · body3 32.0s · cta 47.3s
+LINT OK
+== check
+duration 49.50 s
+stuck   0.00 →   1.14  (1.14 s)  
+forever   1.14 →   2.03  (0.89 s)  
+called   2.03 →   3.73  (1.70 s)  
+dressed   3.73 →   5.05  (1.32 s)  
+six     5.05 →   7.28  (2.24 s)  
+nobody   7.28 →   9.45  (2.17 s)  
+nottell   9.45 →  10.75  (1.30 s)  
+hint   10.75 →  13.65  (2.90 s)  
+banana  13.65 →  15.38  (1.72 s)  
+granban  15.38 →  16.52  (1.14 s)  
+ate    16.52 →  18.08  (1.57 s)  
+cough  18.08 →  19.81  (1.72 s)  
+dennis  19.81 →  21.11  (1.31 s)  
+nodennis  21.11 →  22.35  (1.23 s)  
+dentist  22.35 →  23.60  (1.26 s)  
+heardwrong  23.60 →  26.50  (2.90 s)  
+teeth  26.50 →  28.03  (1.53 s)  
+cough2  28.03 →  29.59  (1.56 s)  
+dontread  29.59 →  31.98  (2.39 s)  
+preston  31.98 →  32.77  (0.78 s)  
+sink   32.77 →  35.12  (2.35 s)  
+deal   35.12 →  36.50  (1.38 s)  
+shh    36.50 →  37.58  (1.08 s)  
+hesays  37.58 →  39.20  (1.63 s)  
+five59  39.20 →  40.22  (1.02 s)  
+peek   40.22 →  41.44  (1.22 s)  
+loud   41.44 →  42.39  (0.96 s)  
+barbara  42.39 →  43.18  (0.78 s)  
+sisters  43.18 →  44.71  (1.53 s)  
+barbara2  44.71 →  47.20  (2.49 s)  
+you    47.20 →  49.50  (2.31 s)  
+captions:
+    0.07–0.81   IN MY TOWN
+    0.81–1.23   A WRONG NAME
+    1.23–2.06   IS *FOREVER
+    2.06–2.44   THE *PRESIDENT
+    2.44–3.10   JUST *CALLED ME
+    3.10–3.76   *GRANDMA
+    3.76–4.28   SO NOW I
+    4.28–5.08   *AM GRANDMA
+    5.08–5.60   UNLESS *SOMEBODY
+    5.60–6.20   SAYS MY *REAL
+    6.20–7.31   NAME BY *SIX
+    7.31–8.55   BUT I'M *NEW
+    8.55–9.48   *NOBODY KNOWS IT
+    9.48–9.80   AND I'M NOT
+    9.80–10.78  ALLOWED TO *TELL
+   10.78–11.12  SO I GAVE
+   11.12–12.48  THEM A *HINT
+   12.48–13.04  IT *STARTS WITH
+   13.04–13.68  A *B
+   13.68–14.32  *BANANA
+   14.32–15.41  SAID THE *DENTIST
+   15.41–16.55  GRANDMA *BANANA
+   16.55–16.97  SO THE GOAT
+   16.97–17.55  *ATE MY NAME
+   17.55–18.11  TAG
+   18.11–18.63  THEN HE *COUGHED
+   18.63–19.03  UP *SOMEBODY
+   19.03–19.84  *ELSE'S
+   19.84–20.26  IT SAID
+   20.26–21.14  *DENNIS
+   21.14–21.56  WE DON'T *HAVE
+   21.56–22.38  A *DENNIS
+   22.38–22.72  WE HAVE A
+   22.72–23.63  *DENTIST
+   23.63–24.01  HE'S NOT A
+   24.01–25.13  *DENTIST!
+   25.13–25.67  *SOMEBODY JUST
+   25.67–26.53  HEARD IT *WRONG
+   26.53–26.87  AND HE *PULLED
+   26.87–27.47  *FOUR OF MY
+   27.47–28.06  *TEETH
+   28.06–28.42  THEN THE GOAT
+   28.42–29.08  *COUGHED UP ONE
+   29.08–29.62  *MORE
+   29.62–29.78  AND THE
+   29.78–30.52  *PRESIDENT SAID
+   30.52–31.20  *PLEASE DON'T
+   31.20–32.01  *READ THAT
+   32.01–32.80  *PRESTON
+   32.80–33.02  MR
+   33.02–33.68  *PRESTON ONLY
+   33.68–34.20  CAME HERE TO
+   34.20–35.15  FIX A *SINK
+   35.15–35.57  SO WE MADE
+   35.57–36.53  A *DEAL
+   36.53–37.29  I KEEP HIS
+   37.29–37.61  *SECRET
+   37.61–38.53  AND HE SAYS
+   38.53–39.23  MY *NAME
+   39.23–40.25  AT *5:59
+   40.25–40.57  HE READ IT
+   40.57–41.47  OFF MY *BACKPACK
+   41.47–42.42  NICE AND *LOUD
+   42.42–43.21  *BARBARA!
+   43.21–43.55  *THAT'S MY
+   43.55–43.97  *SISTER'S
+   43.97–44.74  *BACKPACK
+   44.74–45.28  SO NOW I'M
+   45.28–46.32  *BARBARA
+   46.32–47.23  *FOREVER
+   47.23–47.70  WHAT DO *PEOPLE
+   47.70–48.28  CALL *YOU BY
+   48.28–49.50  *MISTAKE?
+CHECK OK
+data/cues.json: 66 cues, 49.50 s
+data/mix.wav: 49.50 s · voice: yes · music: bounce · 66 cues
+/home/runner/work/hollow-pine/hollow-pine/episodes/004-wrong-name/renders/cover.jpg 0.26 MB
+final.mp4 1485 frames (expected 1485) · 27.9 MB · 9 s
+beats: hook 0.1s · lead 2.1s · body1 7.3s · loop1 18.1s · body2 19.9s · loop2 28.1s · body3 32.0s · cta 47.3s
+LINT OK
