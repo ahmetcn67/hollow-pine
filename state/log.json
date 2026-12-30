@@ -462,6 +462,23 @@
    "youtube_url": "https://www.youtube.com/shorts/0sHKOYLOEoE",
    "instagram_url": "https://www.instagram.com/reel/Dhi9eqkBzjK/",
    "published_at": "2026-12-29T23:43:16+03:00"
+  },
+  {
+   "id": "004-wrong-name",
+   "title": "The Wrong Name",
+   "rule": "A wrong name is forever, unless somebody says the real one by six o'clock",
+   "device": "HELLO MY NAME IS tags: GRANDMA, GRANDMA BANANA, DENNIS, PRESTON, BARBARA",
+   "twist": "the dentist is really Dennis and the president is really Mr. Preston, who came to fix a sink; he reads the kid's name off a backpack that belongs to the kid's sister, Barbara",
+   "structure": "the hero is stuck with a wrong name and needs one person to say the right one before six, a goat that eats name tags uncovers piece by piece that the town's important people are themselves mix-ups, the hero trades his silence for his name, and a hand-me-down backpack gives him a worse one for good",
+   "duration": 49.5,
+   "status": "ready",
+   "youtube_id": null,
+   "instagram_id": null,
+   "metrics": [],
+   "experiment": "BET: first frame outdoors in daylight with a big readable name tag (GRANDMA) on a kid in a wig, a joke that works without sound -> Instagram skipped within 3 s from 30.4% (003) to 25% or less, and YouTube stayed to 70% once it can be read (001: 58%). Also: one thread with two clues instead of a counter (003 watched 38% on Instagram); biggest laugh 6 s before the end (003: 1.2 likes per 100 views, 001: 1.7); a question with a short funny personal answer (0 comments on three films); called the wrong name and hand-me-downs as the thing to send (0 shares); last picture is a tag held out to the viewer, the first is a tag; title and text with 'got my name wrong'; angry face and a readable tag on a yellow cover",
+   "youtube_cover": false,
+   "video_url": "https://github.com/ahmetcn67/hollow-pine/releases/download/ep-004-wrong-name/final.mp4",
+   "cover_url": "https://github.com/ahmetcn67/hollow-pine/releases/download/ep-004-wrong-name/cover.jpg"
   }
  ]
 }
