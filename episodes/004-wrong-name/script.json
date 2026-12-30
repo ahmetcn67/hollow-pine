@@ -1,0 +1,51 @@
+{
+ "title": "The Wrong Name",
+ "hooks": [
+  "In my town, a wrong name is forever.",
+  "The president got my name wrong. Now it's mine.",
+  "I'm twelve, and my legal name is Grandma.",
+  "Never let my town guess your name.",
+  "Nobody in my town uses their real name."
+ ],
+ "send": "to the sibling, cousin or classmate whom grandma or the teacher always calls by the wrong name, or who wore the family's hand-me-downs",
+ "structure": "the hero is stuck with a wrong name and needs one person to say the right one before six, a goat that eats name tags uncovers piece by piece that the town's important people are themselves mix-ups, the hero trades his silence for his name, and a hand-me-down backpack gives him a worse one for good",
+ "beats": { "hook": 0, "lead": 1, "body1": 4, "loop1": 10, "body2": 11, "loop2": 16, "body3": 18, "cta": 26 },
+ "loops": [
+  "Whose old name tag did the goat cough up? Answered by 'We don't have a Dennis. We have a dentist.'",
+  "What is on the second tag that the president doesn't want read? Answered by 'Preston' and 'Mr. Preston only came to fix a sink.'"
+ ],
+ "voice": "paul",
+ "speed": 1.08,
+ "music": "bounce",
+ "tail": 0.3,
+ "say": { "5:59": "five fifty-nine" },
+ "lines": [
+  { "text": "In my town, a wrong name is *forever*.", "gap": 0.12 },
+  { "text": "The president just called me *Grandma*.", "gap": 0.12 },
+  { "text": "So now I *am* Grandma.", "gap": 0.15 },
+  { "text": "Unless somebody says my *real* name by *six*.", "gap": 0.15 },
+  { "text": "But I'm *new*. *Nobody* knows it.", "gap": 0.1 },
+  { "text": "And I'm not allowed to *tell*.", "gap": 0.12 },
+  { "text": "So I gave them a *hint*. It starts with a *B*.", "gap": 0.15 },
+  { "text": "*Banana*, said the dentist.", "gap": 0.2 },
+  { "text": "Grandma *Banana*.", "gap": 0.18, "speed": 0.95 },
+  { "text": "So the goat *ate* my name tag.", "gap": 0.12 },
+  { "text": "Then he coughed up somebody *else's*.", "gap": 0.2 },
+  { "text": "It said, *Dennis*.", "gap": 0.12 },
+  { "text": "We don't *have* a Dennis.", "gap": 0.2 },
+  { "text": "We have a *dentist*.", "gap": 0.25, "speed": 0.95 },
+  { "text": "He's not a dentist! Somebody just heard it *wrong*.", "gap": 0.12 },
+  { "text": "And he pulled *four* of my *teeth*.", "gap": 0.2 },
+  { "text": "Then the goat coughed up one *more*.", "gap": 0.12 },
+  { "text": "And the president said, please don't *read* that.", "gap": 0.2 },
+  { "text": "*Preston*.", "gap": 0.2, "speed": 0.93 },
+  { "text": "Mr. *Preston* only came here to fix a *sink*.", "gap": 0.18 },
+  { "text": "So we made a *deal*. I keep his *secret*, and he says my *name*.", "gap": 0.12 },
+  { "text": "At *5:59*, he read it off my *backpack*.", "gap": 0.1 },
+  { "text": "Nice and *loud*.", "gap": 0.15 },
+  { "text": "*Barbara*!", "gap": 0.25, "speed": 0.97 },
+  { "text": "That's my *sister's* backpack.", "gap": 0.2 },
+  { "text": "So now I'm *Barbara*. *Forever*.", "gap": 0.3, "speed": 0.96 },
+  { "text": "What do people call *you* by mistake?", "gap": 0.3 }
+ ]
+}
